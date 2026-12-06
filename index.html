@@ -25,7 +25,8 @@
     <span>Caderno</span>
   </a>
   <nav class="materias" aria-label="Matérias">
-    <a class="ativa" href="#porcentagem">Porcentagem</a>
+    <a class="ativa" href="#porcentagem" id="nav-porcentagem">Porcentagem</a>
+    <a href="#cobrinha" id="nav-cobrinha">Cobrinha</a>
     <span class="breve" title="Em breve">Frações</span>
     <span class="breve" title="Em breve">Regra de três</span>
     <span class="breve" title="Em breve">Juros</span>
@@ -100,11 +101,50 @@
   </section>
 </main>
 
+<main id="jogo" class="band jogo" hidden>
+  <div class="jogo-in">
+    <div class="jogo-lado">
+      <h1>Cobrinha</h1>
+      <p class="sub">Coma a comida, cresça e não bata nas paredes nem em você mesma.</p>
+      <div class="modo" role="tablist" aria-label="Modo de jogo">
+        <button role="tab" id="jm-classico" aria-selected="true">Clássico</button>
+        <button role="tab" id="jm-pct" aria-selected="false">Porcentagem</button>
+      </div>
+      <p class="jm-ajuda" id="jm-ajuda"></p>
+      <div class="pontos">
+        <div><span>Pontos</span><b id="j-pontos">0</b></div>
+        <div><span>Recorde</span><b id="j-recorde">0</b></div>
+        <div><span>Tamanho</span><b id="j-tam">3</b></div>
+      </div>
+      <p class="teclas">Setas ou W A S D para mover · Espaço para pausar · No celular, deslize o dedo no tabuleiro ou use os botões.</p>
+    </div>
+    <div class="jogo-centro">
+      <div class="pergunta" id="j-pergunta" hidden></div>
+      <div class="tabuleiro" id="tabuleiro">
+        <canvas id="tela" aria-label="Tabuleiro do jogo da cobrinha"></canvas>
+        <div class="sobre" id="sobre">
+          <p class="sobre-t" id="sobre-t">Pronta para jogar?</p>
+          <p class="sobre-m" id="sobre-m">Pressione Espaço ou toque em Jogar.</p>
+          <button class="pri" id="j-jogar" type="button">Jogar</button>
+        </div>
+      </div>
+      <div class="dpad" aria-label="Controles">
+        <button type="button" data-d="cima" aria-label="Para cima">▲</button>
+        <button type="button" data-d="esq" aria-label="Para a esquerda">◀</button>
+        <button type="button" id="j-pausa" aria-label="Pausar">II</button>
+        <button type="button" data-d="dir" aria-label="Para a direita">▶</button>
+        <button type="button" data-d="baixo" aria-label="Para baixo">▼</button>
+      </div>
+    </div>
+  </div>
+</main>
+
 <footer class="band rodape">Como responder: use vírgula ou ponto para decimais (12,5 ou 12.5). Não precisa digitar % nem R$.</footer>
 
 <script src="js/util.js"></script>
 <script src="js/modulos/porcentagem.js"></script>
 <script src="js/app.js"></script>
+<script src="js/cobrinha.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

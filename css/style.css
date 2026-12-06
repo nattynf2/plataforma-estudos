@@ -159,3 +159,34 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .rodape{padding-bottom:calc(clamp(18px,3vw,36px) + env(safe-area-inset-bottom,0px))}
 @media(display-mode:standalone){.top{user-select:none;-webkit-user-select:none}body{overscroll-behavior-y:none}}
 @media(max-width:600px){.top .placar{order:3}.instalar{margin-left:auto}}
+
+/* ---------- jogo da cobrinha ---------- */
+.jogo{background:var(--papel);background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);background-size:24px 24px;min-height:calc(100svh - 60px)}
+.jogo[hidden]{display:none}
+.jogo-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(20px,4vw,56px);align-items:start;max-width:1240px;margin-inline:auto}
+.jogo-lado .sub{color:var(--suave);margin:0}
+.jm-ajuda{color:var(--suave);font-size:15px;max-width:44ch;margin:12px 0 0}
+.pontos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 14px;max-width:420px}
+.pontos div{background:var(--bg);border:1.5px solid var(--borda);border-radius:14px;padding:10px 14px}
+.pontos span{display:block;font-size:14px;color:var(--suave);font-weight:700}
+.pontos b{font:800 clamp(28px,3.4vw,38px)/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.teclas{font-size:14px;color:var(--suave);max-width:44ch}
+.jogo-centro{display:flex;flex-direction:column;gap:12px}
+.pergunta{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font:700 clamp(18px,2.2vw,22px)/1.3 Outfit,sans-serif;text-align:center}
+.pergunta[hidden]{display:none}
+.pergunta b{color:var(--laranja)}
+.tabuleiro{position:relative;aspect-ratio:1;width:100%;border-radius:18px;overflow:hidden;border:2px solid var(--ink);background:var(--bg);touch-action:none}
+.tabuleiro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sobre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.sobre[hidden]{display:none}
+.sobre-t{margin:0;font:800 clamp(26px,4vw,38px)/1.1 Outfit,sans-serif}
+.sobre-m{margin:0 0 8px;color:var(--suave);max-width:34ch}
+.dpad{display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,56px);gap:6px;justify-content:center;grid-template-areas:". c ." "e p d" ". b ."}
+.dpad button{border:1.5px solid var(--borda);background:var(--bg);color:var(--ink);border-radius:14px;font-size:20px;touch-action:manipulation}
+.dpad button:active{background:var(--azul);color:#fff}
+.dpad [data-d=cima]{grid-area:c}.dpad [data-d=esq]{grid-area:e}.dpad [data-d=dir]{grid-area:d}.dpad [data-d=baixo]{grid-area:b}.dpad #j-pausa{grid-area:p;font-weight:800;font-size:16px}
+@media(pointer:coarse){.dpad{display:grid}}
+@media(max-width:760px){.jogo-in{grid-template-columns:minmax(0,1fr)}.jogo-lado .teclas,.jogo-lado .sub{display:none}.pontos{margin:12px 0 0}.jogo-centro{order:2}}
+@media(max-width:760px){.jogo h1{font-size:32px}.tabuleiro{width:min(100%,54svh);margin-inline:auto}.pergunta{width:min(100%,54svh);margin-inline:auto}.jogo{min-height:0}}
+@media(max-width:600px){.top{gap:8px 12px}.materias{order:4;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px}.materias .breve{display:none}.materias a{flex:none}}
+body:has(#jogo:not([hidden])){background:var(--papel)}
