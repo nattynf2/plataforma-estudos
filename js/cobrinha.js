@@ -3,6 +3,9 @@
 {
   const { U } = window.Plataforma;
   const $ = id => document.getElementById(id);
+  const A = window.Plataforma.arteCobrinha;
+  const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  const faiscas = [];
   const tela = $('tela'), ctx = tela.getContext('2d'), tab = $('tabuleiro');
   const CHAVE = 'caderno.cobrinha.v1';
   const rec = U.carregar(CHAVE, { classico: 0, pct: 0 });
@@ -45,14 +48,16 @@
 
   function novasComidas() {
     g.comidas = [];
-    if (g.modo === 'classico') { g.comidas.push({ ...livre() }); return; }
+    const tipos = [...A.TIPOS].sort(() => Math.random() - .5);
+    if (g.modo === 'classico') { g.comidas.push({ ...livre(), fruta: tipos[0] }); return; }
     g.perg = pergunta();
-    [g.perg.r, ...g.perg.erradas].forEach(v => g.comidas.push({ ...livre(), valor: v, certa: v === g.perg.r }));
-    $('j-pergunta').innerHTML = `Coma a resposta: <b>${g.perg.p}% de ${U.num(g.perg.b)}</b>`;
+    [g.perg.r, ...g.perg.erradas].forEach((v, i) => g.comidas.push({ ...livre(), valor: v, certa: v === g.perg.r, fruta: tipos[i] }));
+    $('j-pergunta').innerHTML = `Coma a frutinha com a resposta: <b>${g.perg.p}% de ${U.num(g.perg.b)}</b>`;
   }
 
   function reiniciar() {
-    g.N = g.modo === 'pct' ? 14 : 18;
+    g.N = g.modo === 'pct' ? 12 : 18;
+    faiscas.length = 0;
     const y = Math.floor(g.N / 2);
     g.cobra = [{ x: 5, y }, { x: 4, y }, { x: 3, y }];
     g.dir = 'dir'; g.fila = []; g.pontos = 0; g.vel = g.modo === 'pct' ? 190 : 140; g.morte = null;
@@ -79,7 +84,8 @@
     }
     g.cobra.unshift(nova);
     if (comida) {
-      g.pontos++; // 1 ponto = 1 comida
+      g.pontos++; // 1 ponto = 1 frutinha
+      if (!calma.matches) A.brilhos(faiscas, (nova.x + .5) * cel, (nova.y + .5) * cel, cel);
       g.vel = Math.max(g.modo === 'pct' ? 120 : 65, g.vel - (g.modo === 'pct' ? 4 : 3));
       novasComidas(); placar();
     } else g.cobra.pop();
@@ -92,7 +98,7 @@
     rec.ult[g.modo] = g.pontos;
     U.guardar(CHAVE, rec);
     placar(); desenhar();
-    sobre(novo && g.pontos ? 'Novo recorde!' : 'Fim de jogo', `${msg} Você comeu ${g.pontos} ${g.pontos === 1 ? 'comida e fez 1 ponto' : `comidas e fez ${g.pontos} pontos`}.`, 'Jogar de novo');
+    sobre(novo && g.pontos ? 'Novo recorde!' : 'Fim de jogo', `${msg} Você comeu ${g.pontos} ${g.pontos === 1 ? 'frutinha e fez 1 ponto' : `frutinhas e fez ${g.pontos} pontos`}.`, 'Jogar de novo');
   }
 
   // ---------- controle do jogo ----------
@@ -111,10 +117,11 @@
 
   function laco(t) {
     if (g.estado !== 'rodando') return;
-    g.acc += Math.min(t - g.ultimo, 250); g.ultimo = t;
+    const dt = Math.min(t - g.ultimo, 250);
+    g.acc += dt; g.ultimo = t;
     let mudou = false;
     while (g.acc >= g.vel && g.estado === 'rodando') { g.acc -= g.vel; passo(); mudou = true; }
-    if (mudou && g.estado === 'rodando') desenhar();
+    if ((mudou || faiscas.length) && g.estado === 'rodando') desenhar(dt);
     requestAnimationFrame(laco);
   }
 
@@ -133,7 +140,7 @@
     desenhar();
   }
 
-  function desenhar() {
+  function desenhar(dt = 0) {
     if (!W) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, W);
@@ -141,49 +148,15 @@
     for (let i = 1; i < g.N; i++) { const p = Math.round(i * cel) + .5; ctx.moveTo(p, 0); ctx.lineTo(p, W); ctx.moveTo(0, p); ctx.lineTo(W, p); }
     ctx.stroke();
 
-    // comida
-    for (const c of g.comidas) {
-      const cx = (c.x + .5) * cel, cy = (c.y + .5) * cel;
-      ctx.fillStyle = C.laranja; ctx.beginPath(); ctx.arc(cx, cy, cel * (c.valor !== undefined ? .48 : .36), 0, 7); ctx.fill();
-      if (c.valor !== undefined) {
-        const txt = U.num(c.valor);
-        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = `800 ${Math.min(cel * .5, cel * 1.5 / Math.max(txt.length, 2))}px Outfit, sans-serif`;
-        ctx.fillText(txt, cx, cy + 1);
-      } else {
-        ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(cx - cel * .12, cy - cel * .12, cel * .1, 0, 7); ctx.fill();
-      }
-    }
-
-    // cobra: corpo como uma faixa arredondada, mais clara para o rabo
-    const n = g.cobra.length;
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    for (let i = n - 1; i > 0; i--) {
-      const a = g.cobra[i], b = g.cobra[i - 1];
-      ctx.strokeStyle = C.azul; ctx.globalAlpha = 1 - (i / n) * .45;
-      ctx.lineWidth = cel * (.78 - (i / n) * .22);
-      ctx.beginPath(); ctx.moveTo((a.x + .5) * cel, (a.y + .5) * cel); ctx.lineTo((b.x + .5) * cel, (b.y + .5) * cel); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    const h = g.cobra[0];
-    if (h) {
-      const hx = (h.x + .5) * cel, hy = (h.y + .5) * cel, [dx, dy] = DIRS[g.dir];
-      ctx.fillStyle = g.morte ? C.erro : C.azul;
-      ctx.beginPath(); ctx.arc(hx, hy, cel * .46, 0, 7); ctx.fill();
-      // olhos olhando para a direção do movimento
-      const px = -dy, py = dx;
-      for (const s of [-1, 1]) {
-        const ex = hx + dx * cel * .14 + px * s * cel * .2, ey = hy + dy * cel * .14 + py * s * cel * .2;
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, cel * .13, 0, 7); ctx.fill();
-        ctx.fillStyle = '#141a33'; ctx.beginPath(); ctx.arc(ex + dx * cel * .05, ey + dy * cel * .05, cel * .065, 0, 7); ctx.fill();
-      }
-    }
+    for (const c of g.comidas) A.fruta(ctx, c.fruta, (c.x + .5) * cel, (c.y + .5) * cel, cel, c.valor, c.valor !== undefined ? U.num(c.valor) : '');
+    A.cobra(ctx, g.cobra, g.dir, cel, !!g.morte);
+    if (faiscas.length) A.desenharBrilhos(ctx, faiscas, dt);
   }
 
   // ---------- modos ----------
   const AJUDA = {
-    classico: 'Cada comida vale exatamente 1 ponto e deixa a cobrinha maior e mais rápida.',
-    pct: 'Aparece uma conta de porcentagem. Cada resposta certa que a cobrinha come vale 1 ponto. Se comer a errada, o jogo acaba e ela não conta.'
+    classico: 'Cada frutinha vale exatamente 1 ponto e deixa a cobrinha maior e mais rápida.',
+    pct: 'Aparece uma conta de porcentagem. Cada frutinha com a resposta certa vale 1 ponto. Se comer a errada, o jogo acaba e ela não conta.'
   };
   function trocarModo(m) {
     g.modo = m;

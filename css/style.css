@@ -191,3 +191,8 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media(max-width:760px){.jogo h1{font-size:32px}.tabuleiro{width:min(100%,54svh);margin-inline:auto}.pergunta{width:min(100%,54svh);margin-inline:auto}.jogo{min-height:0}}
 @media(max-width:600px){.top{gap:8px 12px}.materias{order:4;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px}.materias .breve{display:none}.materias a{flex:none}}
 body:has(#jogo:not([hidden])){background:var(--papel)}
+.tabuleiro{border-color:#ff6fae;border-width:3px;box-shadow:0 0 0 5px #ffe0ee}
+.pergunta b{color:#ff8fc4}
+@media(prefers-color-scheme:dark){.tabuleiro{box-shadow:0 0 0 5px #4a1530}}
+:root[data-theme=dark] .tabuleiro{box-shadow:0 0 0 5px #4a1530}
+:root[data-theme=light] .tabuleiro{box-shadow:0 0 0 5px #ffe0ee}
