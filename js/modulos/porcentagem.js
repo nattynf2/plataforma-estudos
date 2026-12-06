@@ -110,7 +110,7 @@
           enun, resp: r, unid: 'R$',
           dica: desc ? `Com ${p}% de desconto você paga ${100 - p}% do preço: multiplique por ${num(f, 4)}.` : `Com aumento de ${p}% o valor vira ${100 + p}% do original: multiplique por ${num(f, 4)}.`,
           passos: [`Fator: <code>1 ${desc ? '−' : '+'} ${dec(p)} = ${num(f, 4)}</code>`, `<code>${num(b)} × ${num(f, 4)} = ${num(r)}</code>`, `Resposta: ${reais(r)}`],
-          grade: desc ? { azul: 100 - p, laranja: p, grande: pct(100 - p), legenda: `azul: o que você paga · laranja: o desconto de ${p}%` }
+          grade: desc ? { azul: 100 - p, laranja: p, grande: pct(100 - p), legenda: `rosa: o que você paga · lilás: o desconto de ${p}%` }
                       : { azul: 100, grande: pct(100 + p), legenda: `100% do valor antigo + ${p}% de aumento` }
         };
       }
@@ -146,7 +146,7 @@
           passos: [`Diferença: <code>${num(B)} − ${num(A)} = ${num(d)}</code>`, `<code>${num(d)} ÷ ${num(A)} = ${num(d / A, 4)}</code>`, `<code>${num(d / A, 4)} × 100 = ${num(s)}%</code> → ${pal} de ${p}%`],
           grade: { azul: 0, grande: '?%', legenda: 'Compare a diferença com o valor inicial' },
           gradeFinal: sobe ? { azul: 100, grande: '+' + pct(p), legenda: `100% do valor inicial + ${p}%` }
-                           : { azul: 100 - p, laranja: p, grande: '−' + pct(p), legenda: `azul: o que restou · laranja: a redução` }
+                           : { azul: 100 - p, laranja: p, grande: '−' + pct(p), legenda: `rosa: o que restou · lilás: a redução` }
         };
       }
     },
@@ -202,7 +202,7 @@
             dica: `Multiplique os fatores ${num(fa)} e ${num(fb)}. O que falta para 1 é o desconto total.`,
             passos: [`Fatores: <code>${num(fa)}</code> e <code>${num(fb)}</code>`, `<code>${num(fa)} × ${num(fb)} = ${num(fa * fb, 4)}</code>`, `<code>1 − ${num(fa * fb, 4)} = ${num(1 - fa * fb, 4)}</code> → ${pct(eq)}`],
             grade: { azul: 0, grande: '?%', legenda: `Não é ${a + b}%: o segundo desconto incide sobre o preço já reduzido` },
-            gradeFinal: { azul: 100 - eq, laranja: eq, grande: pct(eq), legenda: `azul: o que você paga · laranja: desconto total` }
+            gradeFinal: { azul: 100 - eq, laranja: eq, grande: pct(eq), legenda: `rosa: o que você paga · lilás: desconto total` }
           };
         }
         const V = rand(1, 25) * 100;

@@ -81,7 +81,7 @@
     ctx.restore();
     if (comNumero) {
       const fs = Math.max(10, Math.min(cel * .36, 18));
-      ctx.font = `800 ${fs}px Outfit, sans-serif`;
+      ctx.font = `800 ${fs}px Fredoka, sans-serif`;
       const w = ctx.measureText(txt).width + fs * .8, h = fs * 1.35, y = cy + cel * .3;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.roundRect(cx - w / 2, y - h / 2, w, h, h / 2); ctx.fill(); ctx.stroke();

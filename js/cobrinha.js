@@ -24,7 +24,7 @@
   const sonda = document.createElement('i'); sonda.hidden = true; document.body.appendChild(sonda);
   let C = {};
   const cor = v => { sonda.style.color = `var(${v})`; return getComputedStyle(sonda).color; };
-  const lerCores = () => { C = { bg: cor('--bg'), linha: cor('--linha'), azul: cor('--azul'), laranja: cor('--laranja'), ink: cor('--ink'), erro: cor('--erro'), ok: cor('--ok') }; };
+  const lerCores = () => { C = { bg: cor('--bg'), linha: cor('--linha'), pri: cor('--pri'), ink: cor('--ink'), erro: cor('--erro'), ok: cor('--ok') }; };
 
   // ---------- perguntas do modo porcentagem ----------
   const BASES = { 1: 100, 5: 20, 10: 10, 20: 5, 25: 4, 50: 2, 75: 4, 15: 20, 30: 10, 40: 5, 200: 1 };
@@ -212,18 +212,10 @@
   obsTema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { lerCores(); desenhar(); });
 
-  // ---------- navegação entre seções ----------
-  function rota() {
-    const jogo = location.hash === '#cobrinha';
-    $('jogo').hidden = !jogo; $('app').hidden = jogo;
-    document.querySelector('.rodape').hidden = jogo;
-    $('placar').hidden = jogo;
-    $('nav-cobrinha').classList.toggle('ativa', jogo);
-    $('nav-porcentagem').classList.toggle('ativa', !jogo);
-    document.title = jogo ? 'Caderno: Cobrinha' : 'Estudos: Porcentagem';
-    if (jogo) { lerCores(); ajustarPalco(); medir(); } else pausar();
-  }
-  addEventListener('hashchange', rota);
+  // ---------- a página de rotas avisa quando o jogo aparece ou some ----------
+  window.Plataforma.jogoCobrinha = {
+    entrar() { lerCores(); ajustarPalco(); medir(); },
+    sair() { pausar(); }
+  };
   trocarModo('classico');
-  rota();
 }

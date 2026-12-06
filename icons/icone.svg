@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdcec"/><stop offset="1" stop-color="#ffaad0"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#f)"/><g transform="translate(0.0 10.0) scale(1.0)"><g transform="translate(0 -14)">
+<g stroke="#3d1f33" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+  <!-- capa do livro -->
+  <path d="M256 418 C200 388 140 386 78 398 L78 262 C140 250 200 252 256 284 C312 252 372 250 434 262 L434 398 C372 386 312 388 256 418 Z" fill="#d1488d"/>
+  <!-- páginas -->
+  <path d="M256 396 C206 368 150 364 98 374 L98 246 C150 236 206 240 256 270 Z" fill="#fff"/>
+  <path d="M256 396 C306 368 362 364 414 374 L414 246 C362 236 306 240 256 270 Z" fill="#fff"/>
+  <path d="M256 270 L256 396" fill="none"/>
+</g>
+<g stroke="#f7b9d4" stroke-width="8" stroke-linecap="round" fill="none">
+  <path d="M124 290 C160 284 196 286 228 298"/><path d="M124 318 C160 312 196 314 228 326"/><path d="M124 346 C160 340 196 342 228 354"/>
+  <path d="M286 298 C318 286 352 284 388 290"/><path d="M286 326 C318 314 352 312 370 314"/>
+</g>
+<!-- dado -->
+<g transform="rotate(-14 190 188)">
+  <rect x="122" y="120" width="136" height="136" rx="30" fill="#fff" stroke="#3d1f33" stroke-width="9"/>
+  <g fill="#d1488d"><circle cx="157" cy="155" r="13"/><circle cx="223" cy="155" r="13"/><circle cx="190" cy="188" r="13"/><circle cx="157" cy="221" r="13"/><circle cx="223" cy="221" r="13"/></g>
+</g>
+<!-- lápis -->
+<g transform="translate(352 196) rotate(32)" stroke="#3d1f33" stroke-width="9" stroke-linejoin="round">
+  <rect x="-26" y="-150" width="52" height="44" rx="14" fill="#ff9cc6"/>
+  <rect x="-26" y="-112" width="52" height="22" fill="#d9ccf5"/>
+  <rect x="-26" y="-90" width="52" height="150" fill="#ffe08a"/>
+  <path d="M-26 60 L26 60 L0 122 Z" fill="#f8d3ad"/>
+  <path d="M-9 100 L9 100 L0 122 Z" fill="#3d1f33" stroke-width="6"/>
+</g>
+<!-- brilhinhos -->
+<g fill="#fff"><path d="M446 176 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/><path d="M96 150 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/></g>
+</g></g></svg>
