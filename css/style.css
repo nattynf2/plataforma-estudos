@@ -166,7 +166,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .jogo-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(20px,4vw,56px);align-items:start;max-width:1240px;margin-inline:auto}
 .jogo-lado .sub{color:var(--suave);margin:0}
 .jm-ajuda{color:var(--suave);font-size:15px;max-width:44ch;margin:12px 0 0}
-.pontos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 14px;max-width:560px}
+.pontos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 14px;max-width:440px}
 @media(max-width:480px){.pontos{gap:6px}.pontos div{padding:8px 10px}.pontos span{font-size:13px;line-height:1.2;min-height:2.4em}}
 .pontos div{background:var(--bg);border:1.5px solid var(--borda);border-radius:14px;padding:10px 14px}
 .pontos span{display:block;font-size:14px;color:var(--suave);font-weight:700}
@@ -196,3 +196,49 @@ body:has(#jogo:not([hidden])){background:var(--papel)}
 @media(prefers-color-scheme:dark){.tabuleiro{box-shadow:0 0 0 5px #4a1530}}
 :root[data-theme=dark] .tabuleiro{box-shadow:0 0 0 5px #4a1530}
 :root[data-theme=light] .tabuleiro{box-shadow:0 0 0 5px #ffe0ee}
+
+/* ---------- cobrinha no celular: tudo numa tela, sem rolar ---------- */
+.palco{position:relative;touch-action:none}
+.dpad button{-webkit-user-select:none;user-select:none}
+@media(max-width:760px){
+.jogo{height:calc(100svh - var(--topo,100px));min-height:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.jogo-in{height:100%;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.jogo-lado{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.jogo-lado h1,.jogo-lado .sub,.jm-ajuda,.jogo-lado .teclas{display:none}
+.jogo .modo{margin:0;padding:3px}
+.jogo .modo button{padding:6px 12px;min-height:40px;font-size:15px}
+.pontos{margin:0;gap:6px;grid-template-columns:repeat(3,auto);max-width:none}
+.pontos div{padding:4px 10px;border-radius:10px}
+.pontos span{font-size:11px;min-height:0;line-height:1.3}
+.pontos b{font-size:22px}
+.jogo-centro{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.pergunta{width:100%;padding:8px 12px;font-size:16px;flex:none}
+.palco{flex:1;min-height:0;display:grid;place-items:center}
+.palco .tabuleiro{width:100%;max-width:100%;margin:0}
+.dpad{flex:none;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,54px);gap:6px}
+.dpad button{font-size:22px;border-radius:16px;border-width:2px}
+.sobre-t{font-size:26px}
+.sobre-m{font-size:15px}
+body:has(#jogo:not([hidden])){overflow:hidden;overscroll-behavior:none}
+}
+@media(max-width:380px){.dpad{grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,48px)}.pontos div{padding:3px 8px}}
+@media(max-height:680px) and (max-width:760px){.dpad{grid-template-rows:repeat(3,46px)}}
+/* celular deitado */
+@media(pointer:coarse) and (max-height:560px) and (orientation:landscape){
+.top{padding-top:6px;padding-bottom:6px}
+.jogo{height:calc(100svh - var(--topo,60px));min-height:0;padding:8px max(16px,env(safe-area-inset-left,0px)) 8px max(16px,env(safe-area-inset-right,0px));overflow:hidden}
+.jogo-in{height:100%;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:stretch;gap:16px;max-width:none}
+.materias .breve{display:none}
+.top{flex-wrap:nowrap}
+.jogo-lado h1{font-size:28px}
+.jogo-lado .sub,.jm-ajuda,.jogo-lado .teclas{display:none}
+.jogo .modo{flex-direction:column;width:100%}
+.pontos{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;gap:6px}
+.pontos div{padding:4px 8px}.pontos span{font-size:11px;min-height:0}.pontos b{font-size:20px}
+.jogo-centro{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"per pad" "palco pad";align-items:center;gap:8px 16px}
+.pergunta{grid-area:per;padding:6px 12px;font-size:15px}
+.palco{grid-area:palco;height:100%;min-height:0;display:grid;place-items:center}
+.palco .tabuleiro{width:100%;max-width:100%}
+.dpad{grid-area:pad;display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,58px)}
+body:has(#jogo:not([hidden])){overflow:hidden;overscroll-behavior:none}
+}

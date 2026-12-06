@@ -6,6 +6,8 @@
   const A = window.Plataforma.arteCobrinha;
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
   const faiscas = [];
+  const celular = matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 560px)');
+  const vibrar = ms => { try { navigator.vibrate?.(ms); } catch (e) {} };
   const tela = $('tela'), ctx = tela.getContext('2d'), tab = $('tabuleiro');
   const CHAVE = 'caderno.cobrinha.v1';
   const rec = U.carregar(CHAVE, { classico: 0, pct: 0 });
@@ -56,7 +58,7 @@
   }
 
   function reiniciar() {
-    g.N = g.modo === 'pct' ? 12 : 18;
+    g.N = g.modo === 'pct' ? 12 : (celular.matches ? 15 : 18);
     faiscas.length = 0;
     const y = Math.floor(g.N / 2);
     g.cobra = [{ x: 5, y }, { x: 4, y }, { x: 3, y }];
@@ -85,6 +87,7 @@
     g.cobra.unshift(nova);
     if (comida) {
       g.pontos++; // 1 ponto = 1 frutinha
+      vibrar(12);
       if (!calma.matches) A.brilhos(faiscas, (nova.x + .5) * cel, (nova.y + .5) * cel, cel);
       g.vel = Math.max(g.modo === 'pct' ? 120 : 65, g.vel - (g.modo === 'pct' ? 4 : 3));
       novasComidas(); placar();
@@ -92,7 +95,7 @@
   }
 
   function fim(msg, onde) {
-    g.estado = 'fim'; g.morte = onde;
+    g.estado = 'fim'; g.morte = onde; vibrar([60, 40, 90]);
     const novo = g.pontos > (rec[g.modo] || 0);
     if (novo) rec[g.modo] = g.pontos;
     rec.ult[g.modo] = g.pontos;
@@ -111,7 +114,7 @@
   function pausar() {
     if (g.estado !== 'rodando') return;
     g.estado = 'pausado'; $('j-pausa').textContent = '▶';
-    sobre('Pausado', 'Pressione Espaço ou toque em Continuar.', 'Continuar');
+    sobre('Pausado', celular.matches ? 'Toque em Continuar quando quiser voltar.' : 'Pressione Espaço ou toque em Continuar.', 'Continuar');
   }
   function alternar() { g.estado === 'rodando' ? pausar() : comecar(); }
 
@@ -128,11 +131,17 @@
   function sobre(t, m, b) { $('sobre-t').textContent = t; $('sobre-m').textContent = m; $('j-jogar').textContent = b; $('sobre').hidden = false; $('j-jogar').focus({ preventScroll: true }); }
   function placar() {
     $('j-pontos').textContent = g.pontos; $('j-recorde').textContent = rec[g.modo] || 0;
-    $('j-ultima').textContent = rec.ult[g.modo] ?? '—'; $('j-tam').textContent = g.cobra.length;
+    $('j-ultima').textContent = rec.ult[g.modo] ?? '—';
   }
 
   // ---------- desenho ----------
   let W = 0, cel = 0, dpr = 1;
+  function ajustarPalco() {
+    document.documentElement.style.setProperty('--topo', document.querySelector('.top').offsetHeight + 'px');
+    if (!celular.matches) { tab.style.width = ''; return; }
+    const p = $('palco'), lado = Math.floor(Math.min(p.clientWidth, p.clientHeight));
+    if (lado > 50) tab.style.width = lado + 'px';
+  }
   function medir() {
     dpr = window.devicePixelRatio || 1;
     W = tab.clientWidth; cel = W / g.N;
@@ -165,7 +174,7 @@
     $('jm-ajuda').textContent = AJUDA[m];
     $('j-pergunta').hidden = m !== 'pct';
     g.estado = 'parado'; reiniciar();
-    sobre(m === 'pct' ? 'Cobrinha da porcentagem' : 'Pronta para jogar?', 'Pressione Espaço ou toque em Jogar.', 'Jogar');
+    sobre(m === 'pct' ? 'Cobrinha da porcentagem' : 'Pronta para jogar?', celular.matches ? AJUDA[m] : 'Pressione Espaço ou toque em Jogar.', 'Jogar');
   }
   $('jm-classico').addEventListener('click', () => trocarModo('classico'));
   $('jm-pct').addEventListener('click', () => trocarModo('pct'));
@@ -181,15 +190,24 @@
     else if (e.key === ' ' || e.key === 'p' || e.key === 'P') { if (e.target.tagName === 'BUTTON' && e.key === ' ') return; e.preventDefault(); alternar(); }
   });
   let ini = null;
-  tab.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; });
-  tab.addEventListener('pointerup', e => {
-    if (!ini) return;
-    const dx = e.clientX - ini.x, dy = e.clientY - ini.y; ini = null;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  const palco = $('palco');
+  palco.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; });
+  palco.addEventListener('pointermove', e => {
+    if (!ini || g.estado !== 'rodando') return;
+    const dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
     virar(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'dir' : 'esq') : (dy > 0 ? 'baixo' : 'cima'));
+    ini = { x: e.clientX, y: e.clientY };
   });
+  const soltar = () => { ini = null; };
+  palco.addEventListener('pointerup', soltar); palco.addEventListener('pointercancel', soltar);
+  // no celular, nada de rolar a página, dar zoom ou puxar para recarregar enquanto joga
+  $('jogo').addEventListener('touchmove', e => { if (celular.matches && e.cancelable) e.preventDefault(); }, { passive: false });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
   const obsTam = new ResizeObserver(() => medir()); obsTam.observe(tab);
+  const obsPalco = new ResizeObserver(() => ajustarPalco()); obsPalco.observe(palco);
+  celular.addEventListener('change', ajustarPalco);
+  addEventListener('resize', ajustarPalco);
   const obsTema = new MutationObserver(() => { lerCores(); desenhar(); });
   obsTema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { lerCores(); desenhar(); });
@@ -203,7 +221,7 @@
     $('nav-cobrinha').classList.toggle('ativa', jogo);
     $('nav-porcentagem').classList.toggle('ativa', !jogo);
     document.title = jogo ? 'Caderno: Cobrinha' : 'Estudos: Porcentagem';
-    if (jogo) { lerCores(); medir(); } else pausar();
+    if (jogo) { lerCores(); ajustarPalco(); medir(); } else pausar();
   }
   addEventListener('hashchange', rota);
   trocarModo('classico');
