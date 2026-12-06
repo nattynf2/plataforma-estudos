@@ -11,9 +11,10 @@
     porcentagem: ['app', 'estudos', 'Estudos: Porcentagem'],
     praticar: ['app', 'estudos', 'Estudos: Porcentagem'],
     lista: ['app', 'estudos', 'Estudos: Porcentagem'],
-    cobrinha: ['jogo', 'jogos', 'Jogos: Cobrinha']
+    cobrinha: ['jogo', 'jogos', 'Jogos: Cobrinha'],
+    aws: ['aws', 'estudos', 'Estudos: AWS Cloud Practitioner']
   };
-  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo'];
+  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo', 'aws'];
   let atual = null;
 
   function saudacao() {
@@ -31,13 +32,16 @@
     const cob = U.carregar('caderno.cobrinha.v1', {});
     const rec = Math.max(cob.classico || 0, cob.pct || 0);
     const txtJog = rec ? `Seu recorde na cobrinha: ${rec} frutinha${rec > 1 ? 's' : ''}` : 'Ainda sem recorde. Bora jogar?';
-    $('info-estudos').textContent = txtEst; $('prog-estudos').textContent = txtEst;
+    const aws = window.Plataforma.awsApp?.resumo();
+    const txtAws = aws && aws.respondidas ? `Nível ${aws.nivel.n} · prontidão ${Math.round(aws.prontidao * 100)}%${aws.seq ? ` · ${aws.seq} ${aws.seq > 1 ? 'dias seguidos' : 'dia de estudo'}` : ''}` : `Comece pela trilha de ${window.Plataforma.aws.licoes.length} lições`;
+    $('info-estudos').textContent = txtEst; $('prog-estudos').textContent = txtEst; $('prog-aws').textContent = txtAws;
     $('info-jogos').textContent = txtJog; $('prog-jogos').textContent = txtJog;
     $('ola').textContent = saudacao() + ' O que vamos fazer hoje?';
   }
 
   function ir() {
-    const chave = location.hash.slice(1);
+    let chave = location.hash.slice(1), awsSub = null;
+    if (chave.startsWith('aws-')) { awsSub = chave.slice(4); chave = 'aws'; }
     const [vista, menu, titulo] = ROTAS[chave] || ROTAS.inicio;
     VISTAS.forEach(v => { $(v).hidden = v !== vista; });
     ['inicio', 'estudos', 'jogos'].forEach(m => {
@@ -50,6 +54,8 @@
     document.title = titulo;
     if (atual === 'jogo' && vista !== 'jogo') window.Plataforma.jogoCobrinha?.sair();
     if (vista === 'jogo') window.Plataforma.jogoCobrinha?.entrar();
+    if (atual === 'aws' && vista !== 'aws') window.Plataforma.awsApp?.sair();
+    if (vista === 'aws') window.Plataforma.awsApp?.mostrar(awsSub);
     if (vista === 'inicio' || vista === 'estudos' || vista === 'jogos') resumos();
     if (atual && atual !== vista) scrollTo(0, 0);
     atual = vista;

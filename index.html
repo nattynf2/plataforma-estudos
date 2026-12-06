@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/aws.css">
 </head>
 <body>
 <header class="top">
@@ -86,7 +87,7 @@
           <g fill="#fff"><path d="M330 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M40 60 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
         </svg>
         <span class="porta-nome">Estudos</span>
-        <span class="porta-txt">Exercícios de porcentagem gerados na hora, com correção e resolução passo a passo.</span>
+        <span class="porta-txt">Porcentagem com correção passo a passo e preparação para a certificação AWS Cloud Practitioner.</span>
         <span class="porta-info" id="info-estudos"></span>
       </a>
       <a class="porta porta-jogos" href="#jogos">
@@ -135,6 +136,12 @@
         <span>6 tópicos: praticar um por vez ou fazer uma lista de 10.</span>
         <span class="card-prog" id="prog-estudos"></span>
       </a>
+      <a class="card c-pessego" href="#aws">
+        <span class="card-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 44h30a10 10 0 0 0 1-20 14 14 0 0 0-27-3A11 11 0 0 0 18 44Z" fill="#fff" stroke="#3d1f33" stroke-width="4" stroke-linejoin="round"/><path d="M22 52c6 4 16 4 22 0" fill="none" stroke="#ff9900" stroke-width="4" stroke-linecap="round"/><path d="M42 49l3 3-4 1" fill="none" stroke="#ff9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b>AWS Cloud Practitioner</b>
+        <span>Certificação CLF-C02: trilha, treinos, simulados de 65 questões e gamificação.</span>
+        <span class="card-prog" id="prog-aws"></span>
+      </a>
       <div class="card breve c-lilas" aria-disabled="true">
         <span class="card-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#fff" stroke="#3d1f33" stroke-width="4"/><path d="M32 32 L32 10 A22 22 0 0 1 54 32 Z" fill="#c8b5ff" stroke="#3d1f33" stroke-width="4" stroke-linejoin="round"/><path d="M32 32 L32 54 M32 32 L10 32" stroke="#3d1f33" stroke-width="3"/></svg></span>
         <b>Frações</b><span>Em breve</span>
@@ -168,6 +175,22 @@
       </div>
     </div>
   </section>
+</main>
+
+<main id="aws" class="vista aws" hidden>
+  <section class="band aws-cab">
+    <div class="aws-cab-in">
+      <div class="aws-tit">
+        <a class="voltar" href="#estudos">← Estudos</a>
+        <h1>AWS Cloud Practitioner</h1>
+        <p class="sub">Preparação para o exame CLF-C02, com trilha, treinos, simulados e cartas. Conteúdo baseado no guia oficial do exame (revisão de outubro de 2026); questões originais no estilo da prova.</p>
+      </div>
+      <div class="aws-nivel" id="aws-nivel"></div>
+    </div>
+    <nav class="aws-abas scroll" id="aws-abas" aria-label="Seções do curso AWS"></nav>
+  </section>
+  <section class="band aws-corpo"><div id="aws-conteudo"></div></section>
+  <div class="aws-pop" id="aws-pop" hidden role="status" aria-live="polite"></div>
 </main>
 
 <main id="app" class="vista" hidden>
@@ -269,6 +292,12 @@
 <script src="js/app.js"></script>
 <script src="js/cobrinha-arte.js"></script>
 <script src="js/cobrinha.js"></script>
+<script src="js/aws/conteudo.js"></script>
+<script src="js/aws/questoes-d1.js"></script>
+<script src="js/aws/questoes-d2.js"></script>
+<script src="js/aws/questoes-d3.js"></script>
+<script src="js/aws/questoes-d4.js"></script>
+<script src="js/aws/app.js"></script>
 <script src="js/rotas.js"></script>
 <script src="js/pwa.js"></script>
 </body>
