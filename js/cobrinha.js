@@ -6,11 +6,14 @@
   const tela = $('tela'), ctx = tela.getContext('2d'), tab = $('tabuleiro');
   const CHAVE = 'caderno.cobrinha.v1';
   const rec = U.carregar(CHAVE, { classico: 0, pct: 0 });
+  rec.ult = rec.ult || {}; // pontos da última partida de cada modo
   const DIRS = { cima: [0, -1], baixo: [0, 1], esq: [-1, 0], dir: [1, 0] };
   const OPOSTA = { cima: 'baixo', baixo: 'cima', esq: 'dir', dir: 'esq' };
 
   const g = { modo: 'classico', N: 18, cobra: [], dir: 'dir', fila: [], comidas: [], pontos: 0, vel: 140,
               estado: 'parado', perg: null, acc: 0, ultimo: 0, morte: null };
+
+  window.Plataforma.cobrinha = g; // estado acessível para testes
 
   // ---------- cores (resolvidas do CSS para funcionar no tema claro e escuro) ----------
   const sonda = document.createElement('i'); sonda.hidden = true; document.body.appendChild(sonda);
@@ -71,12 +74,13 @@
     if (nova.x < 0 || nova.y < 0 || nova.x >= g.N || nova.y >= g.N) return fim('Bateu na parede!', nova);
     if (corpo.some(c => c.x === nova.x && c.y === nova.y)) return fim('Mordeu o próprio rabo!', nova);
     if (comida && g.modo === 'pct' && !comida.certa) {
-      g.cobra.unshift(nova);
+      g.cobra.unshift(nova); g.cobra.pop();
       return fim(`${g.perg.p}% de ${U.num(g.perg.b)} é ${U.num(g.perg.r)}, não ${U.num(comida.valor)}.`, nova);
     }
     g.cobra.unshift(nova);
     if (comida) {
-      g.pontos++; g.vel = Math.max(g.modo === 'pct' ? 120 : 65, g.vel - (g.modo === 'pct' ? 4 : 3));
+      g.pontos++; // 1 ponto = 1 comida
+      g.vel = Math.max(g.modo === 'pct' ? 120 : 65, g.vel - (g.modo === 'pct' ? 4 : 3));
       novasComidas(); placar();
     } else g.cobra.pop();
   }
@@ -84,9 +88,11 @@
   function fim(msg, onde) {
     g.estado = 'fim'; g.morte = onde;
     const novo = g.pontos > (rec[g.modo] || 0);
-    if (novo) { rec[g.modo] = g.pontos; U.guardar(CHAVE, rec); }
+    if (novo) rec[g.modo] = g.pontos;
+    rec.ult[g.modo] = g.pontos;
+    U.guardar(CHAVE, rec);
     placar(); desenhar();
-    sobre(novo && g.pontos ? 'Novo recorde!' : 'Fim de jogo', `${msg} Você fez ${g.pontos} ponto${g.pontos === 1 ? '' : 's'}.`, 'Jogar de novo');
+    sobre(novo && g.pontos ? 'Novo recorde!' : 'Fim de jogo', `${msg} Você comeu ${g.pontos} ${g.pontos === 1 ? 'comida e fez 1 ponto' : `comidas e fez ${g.pontos} pontos`}.`, 'Jogar de novo');
   }
 
   // ---------- controle do jogo ----------
@@ -114,7 +120,8 @@
 
   function sobre(t, m, b) { $('sobre-t').textContent = t; $('sobre-m').textContent = m; $('j-jogar').textContent = b; $('sobre').hidden = false; $('j-jogar').focus({ preventScroll: true }); }
   function placar() {
-    $('j-pontos').textContent = g.pontos; $('j-recorde').textContent = rec[g.modo] || 0; $('j-tam').textContent = g.cobra.length;
+    $('j-pontos').textContent = g.pontos; $('j-recorde').textContent = rec[g.modo] || 0;
+    $('j-ultima').textContent = rec.ult[g.modo] ?? '—'; $('j-tam').textContent = g.cobra.length;
   }
 
   // ---------- desenho ----------
@@ -175,8 +182,8 @@
 
   // ---------- modos ----------
   const AJUDA = {
-    classico: 'Cada comida vale 1 ponto e deixa a cobrinha maior e mais rápida.',
-    pct: 'Aparece uma conta de porcentagem. Coma a bolinha com a resposta certa. Se comer a errada, o jogo acaba.'
+    classico: 'Cada comida vale exatamente 1 ponto e deixa a cobrinha maior e mais rápida.',
+    pct: 'Aparece uma conta de porcentagem. Cada resposta certa que a cobrinha come vale 1 ponto. Se comer a errada, o jogo acaba e ela não conta.'
   };
   function trocarModo(m) {
     g.modo = m;
@@ -196,7 +203,7 @@
   // ---------- teclado e toque ----------
   const TECLAS = { ArrowUp: 'cima', ArrowDown: 'baixo', ArrowLeft: 'esq', ArrowRight: 'dir', w: 'cima', s: 'baixo', a: 'esq', d: 'dir', W: 'cima', S: 'baixo', A: 'esq', D: 'dir' };
   addEventListener('keydown', e => {
-    if ($('jogo').hidden || e.target.matches('input,textarea')) return;
+    if ($('jogo').hidden || e.target.matches?.('input,textarea')) return;
     if (TECLAS[e.key]) { e.preventDefault(); virar(TECLAS[e.key]); }
     else if (e.key === ' ' || e.key === 'p' || e.key === 'P') { if (e.target.tagName === 'BUTTON' && e.key === ' ') return; e.preventDefault(); alternar(); }
   });
