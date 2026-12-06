@@ -26,10 +26,74 @@
 
   // ---------- estado salvo ----------
   const novo = () => ({ xp: 0, hist: {}, dom: { 1: [], 2: [], 3: [], 4: [] }, respondidas: 0, acertos: 0, melhorCombo: 0,
-    licoes: {}, dias: [], missoes: null, conquistas: {}, simulados: [], cartas: {}, cartasRevisadas: 0, sim: null, dataProva: '' });
+    licoes: {}, dias: [], missoes: null, conquistas: {}, simulados: [], cartas: {}, cartasRevisadas: 0, sim: null, dataProva: '', tempo: {} });
   let S = Object.assign(novo(), U.carregar(CHAVE, {}));
   const salvar = () => U.guardar(CHAVE, S);
   let combo = 0;
+
+  // ---------- tempo de estudo (só conta com o curso aberto e você ativa) ----------
+  let ultimaAcao = Date.now(), acumulado = 0;
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, () => { ultimaAcao = Date.now(); }, { passive: true, capture: true }));
+  setInterval(() => {
+    const parado = Date.now() - ultimaAcao > (sub === 'simulado' ? 300000 : 180000);
+    if ($('aws').hidden || document.visibilityState !== 'visible' || parado) return;
+    acumulado += 15;
+    if (acumulado >= 60) {
+      const h = hoje(); S.tempo[h] = (S.tempo[h] || 0) + acumulado; acumulado = 0;
+      const dias = Object.keys(S.tempo).sort(); dias.slice(0, -60).forEach(d => delete S.tempo[d]);
+      salvar();
+    }
+  }, 15000);
+
+  // ---------- progresso do curso e estimativa de conclusão ----------
+  const META_SIM = 2; // fechar o curso = passar em 2 simulados completos
+  function curso() {
+    const L = A.licoes, nq = A.questoes.length;
+    const lidas = L.filter(l => S.licoes[l.id]?.lida).length;
+    const quizzes = L.filter(l => (S.licoes[l.id]?.quiz || 0) >= 4).length;
+    const vistas = A.questoes.filter(q => S.hist[q.id]).length;
+    const aprov = Math.min(META_SIM, S.simulados.filter(x => x.nota >= 700).length);
+    const pct = .3 * lidas / L.length + .15 * quizzes / L.length + .35 * vistas / nq + .2 * aprov / META_SIM;
+    // minutos que ainda faltam: leitura + mini-quizzes + questões novas + simulados com revisão
+    const leitura = L.filter(l => !S.licoes[l.id]?.lida).reduce((a, l) => a + l.min, 0);
+    const falta = leitura + (L.length - quizzes) * 5 + (nq - vistas) * 1.5 + (META_SIM - aprov) * 100;
+    // ritmo: média por dia nas últimas 2 semanas
+    let total = 0, d = hoje();
+    for (let i = 0; i < 14; i++) { total += (S.tempo[d] || 0) / 60; d = diaAnterior(d); }
+    const medido = total >= 20;
+    const porDia = medido ? Math.max(5, total / 14) : 30;
+    const diasFalta = Math.ceil(falta / porDia);
+    return { pct: Math.min(1, pct), lidas, quizzes, vistas, aprov, nl: L.length, nq, leitura, falta: Math.round(falta), porDia: Math.round(porDia), medido, diasFalta, hojeMin: Math.round(((S.tempo[hoje()] || 0) + acumulado) / 60), totalMin: Math.round(Object.values(S.tempo).reduce((a, b) => a + b, 0) / 60) };
+  }
+  const fmtMin = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' min' : ''}`;
+  const dataEm = dias => { const x = new Date(); x.setDate(x.getDate() + dias); return x.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }); };
+  function cursoHTML() {
+    const c = curso(), pc = Math.round(c.pct * 100);
+    const diasProva = S.dataProva ? Math.ceil((new Date(S.dataProva + 'T12:00') - new Date()) / 864e5) : null;
+    let tempo;
+    if (c.pct >= 1) tempo = '<b>Curso concluído!</b> Agora mantenha a forma com um simulado por semana até a prova.';
+    else {
+      tempo = `Falta cerca de <b>${fmtMin(c.falta)}</b> de estudo. ${c.medido ? `No seu ritmo atual (<b>${c.porDia} min por dia</b>, média das últimas 2 semanas)` : 'Estudando <b>30 minutos por dia</b>'}, você conclui em <b>${c.diasFalta} dia${c.diasFalta > 1 ? 's' : ''}</b>, por volta de <b>${dataEm(c.diasFalta)}</b>.`;
+      if (diasProva > 0) {
+        const precisa = Math.ceil(c.falta / diasProva);
+        tempo += c.diasFalta <= diasProva ? ` Dá tempo de terminar antes da prova, com ${diasProva - c.diasFalta} dia${diasProva - c.diasFalta === 1 ? '' : 's'} de folga para revisar.` : ` Para terminar antes da prova (em ${diasProva} dias), estude cerca de <b>${precisa} min por dia</b>.`;
+      }
+      if (!c.medido) tempo += ' A estimativa se ajusta ao seu ritmo conforme você estuda.';
+    }
+    return `
+        <section class="aws-card aws-curso">
+          <div class="aws-curso-top"><h2>Progresso do curso</h2><b class="aws-curso-pct">${pc}%</b></div>
+          <div class="aws-barra grossa" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="Progresso do curso"><i style="width:${pc}%"></i></div>
+          <div class="aws-curso-itens">
+            <div><b>${c.lidas}/${c.nl}</b><span>lições estudadas</span></div>
+            <div><b>${c.quizzes}/${c.nl}</b><span>mini-quizzes com 4+ acertos</span></div>
+            <div><b>${c.vistas}/${c.nq}</b><span>questões do banco respondidas</span></div>
+            <div><b>${c.aprov}/${META_SIM}</b><span>simulados com 700+</span></div>
+          </div>
+          <p class="aws-curso-tempo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>${tempo}</span></p>
+          <p class="aws-mini">Tempo estudado: hoje ${fmtMin(c.hojeMin)} · total ${fmtMin(c.totalMin)}. Só conta enquanto o curso está aberto e você está ativa nele.</p>
+        </section>`;
+  }
 
   // ---------- datas ----------
   const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -185,7 +249,7 @@
     const dias = S.dataProva ? Math.ceil((new Date(S.dataProva + 'T12:00') - new Date()) / 864e5) : null;
     const ult = S.simulados.slice(-5).reverse();
     C().innerHTML = `
-      <div class="aws-painel">
+      <div class="aws-painel">${cursoHTML()}
         <section class="aws-card aws-pront">
           <div class="aws-anel-box">${anel(p)}<div class="aws-anel-txt"><b>${Math.round(p * 100)}%</b><span>prontidão</span></div></div>
           <div class="aws-pront-txt">
@@ -222,7 +286,8 @@
   }
 
   function trilha() {
-    C().innerHTML = `<div class="aws-trilha">${A.dominios.map(d => `
+    const c = curso();
+    C().innerHTML = `<p class="aws-trilha-resumo"><b>${c.lidas} de ${c.nl} lições estudadas</b> · ${c.leitura ? `${fmtMin(c.leitura)} de leitura restantes` : 'leitura concluída'} · curso ${Math.round(c.pct * 100)}% completo</p><div class="aws-trilha">${A.dominios.map(d => `
       <section class="aws-trilha-dom c-${d.cor}">
         <div class="aws-trilha-cab"><h2>${d.n}. ${esc(d.nome)}</h2><span>${d.peso}% da prova</span></div>
         <ol>${A.licoes.filter(l => l.d === d.n).map(l => { const st = S.licoes[l.id] || {}; return `<li><button class="aws-licao-b${st.lida ? ' lida' : ''}" data-acao="licao" data-id="${l.id}"><span class="aws-licao-n">${st.lida ? '✓' : esc(l.id)}</span><span class="aws-licao-t"><b>${esc(l.titulo)}</b><small>${l.min} min de leitura${st.quiz !== undefined ? ` · mini-quiz ${st.quiz}/5` : ''}</small></span></button></li>`; }).join('')}</ol>
@@ -525,9 +590,18 @@
   });
 
   // chamado pelas rotas
+  // progresso vindo do outro aparelho (notebook ou celular)
+  addEventListener('caderno:remoto', e => {
+    if (e.detail.chave !== CHAVE) return;
+    S = Object.assign(novo(), U.carregar(CHAVE, {}));
+    if ($('aws').hidden) return;
+    if (sub === 'quiz' || sub === 'licao') { abas(sub === 'quiz' ? 'treino' : 'trilha'); cabecalho(); }
+    else mostrar(sub);
+  });
+
   P.awsApp = {
     mostrar(hashSub) { const aba = hashSub || 'painel'; if (sub === 'quiz' && sessao && aba === 'treino') { abas('treino'); verQuiz(); return; } mostrar(ABAS.some(x => x[0] === aba) ? aba : 'painel'); },
     sair() { clearInterval(simTimer); },
-    resumo() { const p = prontidao(); return { prontidao: p, nivel: nivel(), seq: sequencia(), respondidas: S.respondidas, nota: notaEstimada(p) }; }
+    resumo() { const p = prontidao(), c = curso(); return { prontidao: p, nivel: nivel(), seq: sequencia(), respondidas: S.respondidas, nota: notaEstimada(p), curso: c.pct, diasFalta: c.diasFalta, iniciado: S.respondidas > 0 || c.lidas > 0 }; }
   };
 }

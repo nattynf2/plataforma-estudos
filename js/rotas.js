@@ -33,7 +33,7 @@
     const rec = Math.max(cob.classico || 0, cob.pct || 0);
     const txtJog = rec ? `Seu recorde na cobrinha: ${rec} frutinha${rec > 1 ? 's' : ''}` : 'Ainda sem recorde. Bora jogar?';
     const aws = window.Plataforma.awsApp?.resumo();
-    const txtAws = aws && aws.respondidas ? `Nível ${aws.nivel.n} · prontidão ${Math.round(aws.prontidao * 100)}%${aws.seq ? ` · ${aws.seq} ${aws.seq > 1 ? 'dias seguidos' : 'dia de estudo'}` : ''}` : `Comece pela trilha de ${window.Plataforma.aws.licoes.length} lições`;
+    const txtAws = aws && aws.iniciado ? `Curso ${Math.round(aws.curso * 100)}%${aws.curso < 1 ? ` · ~${aws.diasFalta} dia${aws.diasFalta > 1 ? 's' : ''} para concluir` : ' · concluído'} · nível ${aws.nivel.n}` : `Comece pela trilha de ${window.Plataforma.aws.licoes.length} lições`;
     $('info-estudos').textContent = txtEst; $('prog-estudos').textContent = txtEst; $('prog-aws').textContent = txtAws;
     $('info-jogos').textContent = txtJog; $('prog-jogos').textContent = txtJog;
     $('ola').textContent = saudacao() + ' O que vamos fazer hoje?';
@@ -62,5 +62,6 @@
   }
 
   addEventListener('hashchange', ir);
+  addEventListener('caderno:remoto', () => { if (atual === 'inicio' || atual === 'estudos' || atual === 'jogos') resumos(); });
   ir();
 }

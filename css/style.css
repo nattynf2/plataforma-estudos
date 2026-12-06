@@ -301,3 +301,15 @@ a.card:hover{transform:translateY(-3px) rotate(-.5deg)}
 }
 @media(max-width:760px){.jogo-lado .voltar{display:none}}
 @media(pointer:coarse) and (max-height:560px) and (orientation:landscape){.jogo-lado .voltar{display:none}}
+
+/* indicador de sincronização */
+.nuvem{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--suave);white-space:nowrap}
+.nuvem[hidden]{display:none}
+.nuvem svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.nuvem.ok{color:var(--ok)}
+.nuvem.ok svg{fill:color-mix(in srgb,var(--ok) 18%,transparent)}
+.nuvem.erro{color:var(--erro)}
+.nuvem.sinc svg{animation:nuvemPulsa 1s ease-in-out infinite alternate}
+@keyframes nuvemPulsa{from{opacity:.4}}
+@media(max-width:760px){.nuvem span{display:none}}
+@media(prefers-reduced-motion:reduce){.nuvem.sinc svg{animation:none}}

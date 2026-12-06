@@ -1,6 +1,6 @@
 // Service worker: deixa o app funcionando offline.
 // Ao mudar qualquer arquivo do app, aumente VERSAO para os usuários receberem a atualização.
-const VERSAO = 'caderno-v7';
+const VERSAO = 'caderno-v8';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ const ARQUIVOS = [
   'css/style.css',
   'css/aws.css',
   'js/util.js',
+  'js/sync.js',
   'js/modulos/porcentagem.js',
   'js/app.js',
   'js/cobrinha-arte.js',

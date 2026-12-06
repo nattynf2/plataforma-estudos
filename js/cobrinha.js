@@ -129,6 +129,13 @@
   }
 
   function sobre(t, m, b) { $('sobre-t').textContent = t; $('sobre-m').textContent = m; $('j-jogar').textContent = b; $('sobre').hidden = false; $('j-jogar').focus({ preventScroll: true }); }
+  addEventListener('caderno:remoto', e => {
+    if (e.detail.chave !== CHAVE) return;
+    const s = U.carregar(CHAVE, {});
+    rec.classico = Math.max(rec.classico || 0, s.classico || 0); rec.pct = Math.max(rec.pct || 0, s.pct || 0);
+    rec.ult = Object.assign({}, rec.ult, s.ult);
+    placar();
+  });
   function placar() {
     $('j-pontos').textContent = g.pontos; $('j-recorde').textContent = rec[g.modo] || 0;
     $('j-ultima').textContent = rec.ult[g.modo] ?? '—';

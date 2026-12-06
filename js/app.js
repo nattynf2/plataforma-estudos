@@ -221,5 +221,12 @@
   // atalhos do app instalado: ./#lista abre a lista de 10
   const pelaUrl = () => modo(location.hash === '#lista' ? 'lista' : 'praticar');
   addEventListener('hashchange', () => { if (location.hash === '#lista' || location.hash === '#praticar') pelaUrl(); });
+  // progresso vindo do outro aparelho
+  addEventListener('caderno:remoto', e => {
+    if (e.detail.chave !== CHAVE) return;
+    const s = U.carregar(CHAVE, {});
+    st.stats = s.stats || {}; st.hist = s.hist || [];
+    placar(); progresso();
+  });
   topicos(); teoria(); placar(); progresso(); pelaUrl();
 }
