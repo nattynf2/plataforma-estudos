@@ -313,3 +313,60 @@ a.card:hover{transform:translateY(-3px) rotate(-.5deg)}
 @keyframes nuvemPulsa{from{opacity:.4}}
 @media(max-width:760px){.nuvem span{display:none}}
 @media(prefers-reduced-motion:reduce){.nuvem.sinc svg{animation:none}}
+
+/* Pomodoro (opcional) */
+.pomo-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--borda);background:var(--bg);color:var(--ink);font-weight:800;font-size:14px;white-space:nowrap}
+.pomo-btn:hover{border-color:var(--pri)}
+.pomo-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pomo-btn.ativo.foco{background:var(--pri);border-color:var(--pri);color:var(--pri-tx)}
+.pomo-btn.ativo.pausa,.pomo-btn.ativo.longa{background:var(--menta);border-color:var(--ok);color:var(--ink)}
+.pomo-btn.pausado{opacity:.7}
+.pomo-t{font-family:Fredoka;font-size:16px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.pomo-nome{display:none}.pomo-btn{padding:0 10px}}
+body[data-pomo=foco] #nav-jogos,body[data-pomo=pausa] #nav-estudos{opacity:.45}
+body[data-pomo=foco] .porta-jogos,body[data-pomo=pausa] .porta-estudos{filter:grayscale(.6);opacity:.6}
+body[data-pomo=foco] .porta-jogos::after,body[data-pomo=pausa] .porta-estudos::after{content:"Travado pelo Pomodoro";position:absolute;top:14px;left:14px;z-index:1;background:var(--ink);color:var(--bg);font:800 12px "Nunito Sans",sans-serif;border-radius:999px;padding:5px 10px}
+.porta{position:relative}
+.pomo-trava{position:fixed;inset:var(--topo,64px) 0 0 0;z-index:4;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pomo-trava[hidden]{display:none}
+.pomo-trava-c{max-width:440px;text-align:center;background:var(--papel);border:2px solid var(--borda);border-radius:28px;padding:28px 24px;box-shadow:0 18px 40px rgb(61 31 51/.15)}
+.pomo-trava.pausa .pomo-trava-c{background:var(--menta)}
+.pomo-trava-ico{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--pri-tx)}
+.pomo-trava.pausa .pomo-trava-ico{background:var(--ok);color:#fff}
+.pomo-trava-ico svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pomo-trava-c p{margin:0 0 8px}
+.pomo-trava-c .pomo-vivo{font-family:Fredoka;font-size:20px;font-variant-numeric:tabular-nums}
+.pomo-obs{font-size:14px;background:var(--manteiga);border-radius:12px;padding:8px 12px}
+.pomo-acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:16px}
+.pomo-acoes a.pri{display:inline-flex;align-items:center;text-decoration:none}
+.pomo-dlg{border:2px solid var(--borda);border-radius:28px;padding:0;width:min(460px,94vw);max-height:92svh;background:var(--papel);color:var(--ink)}
+.pomo-dlg::backdrop{background:rgb(61 31 51/.35)}
+.pomo-cab{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.pomo-cab h2{margin:0}
+.pomo-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--pri-f);color:var(--ink);font-size:26px;line-height:1}
+#pomo-corpo{padding:10px 22px 22px}
+.pomo-intro{color:var(--suave);margin:0 0 12px}
+.pomo-dlg fieldset{border:0;padding:0;margin:0 0 12px}
+.pomo-dlg legend{font-weight:800;margin-bottom:6px}
+.pomo-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pomo-chip{border:2px solid var(--borda);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700}
+.pomo-chip.on{background:var(--pri);border-color:var(--pri);color:var(--pri-tx)}
+.pomo-num{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--suave)}
+.pomo-dlg input[type=number]{width:64px;min-height:40px;border-radius:10px;border:2px solid var(--borda);background:var(--bg);color:var(--ink);font:inherit;padding:0 8px}
+.pomo-check{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15px}
+.pomo-check input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri)}
+.pomo-hoje{margin:16px 0 0;font-size:14px;color:var(--suave);text-align:center}
+.pomo-relogio{position:relative;width:200px;height:200px;margin:4px auto 8px}
+.pomo-relogio svg{width:100%;height:100%}
+.pomo-relogio circle{fill:none;stroke-width:10}
+.pomo-relogio .f{stroke:color-mix(in srgb,var(--ink) 10%,transparent)}
+.pomo-relogio .v{stroke:var(--pri);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.pomo-relogio.pausa .v,.pomo-relogio.longa .v{stroke:var(--ok)}
+.pomo-relogio>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pomo-relogio span{font-weight:800;font-size:14px;color:var(--suave)}
+.pomo-relogio b{font:700 44px Fredoka,sans-serif;font-variant-numeric:tabular-nums;line-height:1.1}
+.pomo-relogio small{color:var(--suave)}
+.pomo-regra{text-align:center;margin:0;font-weight:700}
+@media(prefers-reduced-motion:reduce){.pomo-relogio .v{transition:none}}
+.pomo-check .nw{white-space:nowrap}
+.pomo-check>span{flex:1;min-width:0;line-height:2.6}

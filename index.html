@@ -33,6 +33,7 @@
     <a href="#jogos" id="nav-jogos">Jogos</a>
   </nav>
   <span class="nuvem" id="nuvem" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.3A4.7 4.7 0 0 0 7 18Z"/></svg><span></span></span>
+  <button class="pomo-btn" id="pomo-btn" type="button" aria-label="Abrir Pomodoro"></button>
   <div class="placar" id="placar" aria-live="polite"></div>
   <button class="instalar" id="instalar" type="button" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -48,6 +49,11 @@
   </ol>
   <button class="sec" id="aviso-ios-ok" type="button">Entendi</button>
 </div>
+<div class="pomo-trava" id="pomo-trava" hidden></div>
+<dialog class="pomo-dlg" id="pomo-dlg" aria-labelledby="pomo-titulo">
+  <div class="pomo-cab"><h2 id="pomo-titulo">Pomodoro</h2><button class="pomo-x" id="pomo-fechar" type="button" aria-label="Fechar">×</button></div>
+  <div id="pomo-corpo"></div>
+</dialog>
 <div class="toast" id="toast" hidden role="status">
   <span id="toast-msg"></span>
   <button class="pri" id="toast-btn" type="button" hidden>Atualizar</button>
@@ -301,6 +307,7 @@
 <script src="js/aws/questoes-d4.js"></script>
 <script src="js/aws/app.js"></script>
 <script src="js/rotas.js"></script>
+<script src="js/pomodoro.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

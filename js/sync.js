@@ -3,7 +3,7 @@
 // Fora do Claude (site do GitHub), tudo continua salvo só no aparelho.
 {
   const U = window.Plataforma.U;
-  const CHAVES = { 'caderno.porcentagem.v1': 'porcentagem', 'caderno.cobrinha.v1': 'cobrinha', 'caderno.aws.v1': 'aws' };
+  const CHAVES = { 'caderno.porcentagem.v1': 'porcentagem', 'caderno.cobrinha.v1': 'cobrinha', 'caderno.aws.v1': 'aws', 'caderno.pomodoro.v1': 'pomodoro' };
   const META = 'caderno.sync.meta';
   const guardarLocal = U.guardar;
   const meta = U.carregar(META, {}); // chave -> momento da última alteração

@@ -106,6 +106,7 @@
 
   // ---------- controle do jogo ----------
   function comecar() {
+    if (window.Plataforma.pomodoro?.travado('jogo')) return;
     if (g.estado === 'fim' || g.estado === 'parado') reiniciar();
     g.estado = 'rodando'; g.acc = 0; g.ultimo = performance.now();
     $('sobre').hidden = true; $('j-pausa').textContent = 'II';
@@ -192,7 +193,7 @@
   // ---------- teclado e toque ----------
   const TECLAS = { ArrowUp: 'cima', ArrowDown: 'baixo', ArrowLeft: 'esq', ArrowRight: 'dir', w: 'cima', s: 'baixo', a: 'esq', d: 'dir', W: 'cima', S: 'baixo', A: 'esq', D: 'dir' };
   addEventListener('keydown', e => {
-    if ($('jogo').hidden || e.target.matches?.('input,textarea')) return;
+    if ($('jogo').hidden || $('jogo').inert || e.target.matches?.('input,textarea')) return;
     if (TECLAS[e.key]) { e.preventDefault(); virar(TECLAS[e.key]); }
     else if (e.key === ' ' || e.key === 'p' || e.key === 'P') { if (e.target.tagName === 'BUTTON' && e.key === ' ') return; e.preventDefault(); alternar(); }
   });

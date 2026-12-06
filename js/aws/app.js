@@ -582,7 +582,7 @@
   });
   // atalhos de teclado no treino e no simulado: A–E escolhem, Enter confirma
   addEventListener('keydown', e => {
-    if ($('aws').hidden || e.target.matches?.('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ($('aws').hidden || $('aws').inert || e.target.matches?.('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toUpperCase();
     const ops = [...C().querySelectorAll('.aws-ops:not(:has(button[disabled])) .aws-opcao')];
     if ('ABCDE'.includes(k) && k.length === 1 && ops['ABCDE'.indexOf(k)]) { e.preventDefault(); ops['ABCDE'.indexOf(k)].click(); }
