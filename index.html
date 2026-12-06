@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Exercícios de porcentagem gerados na hora, com correção e resolução passo a passo.">
+<meta name="theme-color" content="#2447d6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Caderno">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Estudos: Porcentagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="#porcentagem" aria-label="Início">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M10.5 22.5 21.5 9.5" stroke="var(--azul)" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="11" r="3" fill="var(--laranja)"/><circle cx="21" cy="21" r="3" fill="var(--laranja)"/></svg>
+    <span>Caderno</span>
+  </a>
+  <nav class="materias" aria-label="Matérias">
+    <a class="ativa" href="#porcentagem">Porcentagem</a>
+    <span class="breve" title="Em breve">Frações</span>
+    <span class="breve" title="Em breve">Regra de três</span>
+    <span class="breve" title="Em breve">Juros</span>
+  </nav>
+  <div class="placar" id="placar" aria-live="polite"></div>
+  <button class="instalar" id="instalar" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Instalar app
+  </button>
+</header>
+<div class="aviso" id="aviso-ios" hidden role="dialog" aria-labelledby="aviso-ios-t">
+  <p id="aviso-ios-t"><b>Instalar no iPhone ou iPad</b></p>
+  <ol>
+    <li>No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li>
+    <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+    <li>Toque em <b>Adicionar</b>. O Caderno aparece como um app.</li>
+  </ol>
+  <button class="sec" id="aviso-ios-ok" type="button">Entendi</button>
+</div>
+<div class="toast" id="toast" hidden role="status">
+  <span id="toast-msg"></span>
+  <button class="pri" id="toast-btn" type="button" hidden>Atualizar</button>
+</div>
+
+<main id="app">
+  <section class="band cabeca">
+    <div>
+      <h1>Porcentagem</h1>
+      <p class="sub">Resolva, digite a resposta e confira. Cada exercício é gerado na hora, com a resolução passo a passo.</p>
+    </div>
+    <div class="modo" role="tablist" aria-label="Modo de estudo">
+      <button role="tab" id="modo-praticar" aria-selected="true">Praticar</button>
+      <button role="tab" id="modo-lista" aria-selected="false">Lista de 10</button>
+    </div>
+  </section>
+
+  <section class="band topicos-band">
+    <div class="topicos scroll" id="topicos" role="tablist" aria-label="Tópicos"></div>
+  </section>
+
+  <section class="band" id="vista-praticar">
+    <div class="pratica">
+      <div class="cartao" id="cartao"></div>
+      <figure class="grade-box">
+        <div class="grade" id="grade" aria-hidden="true"></div>
+        <figcaption id="grade-leg"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="vista-lista" hidden>
+    <div class="lista-topo">
+      <p id="lista-info"></p>
+      <div class="acoes">
+        <button class="sec" id="lista-nova">Nova lista</button>
+        <button class="pri" id="lista-corrigir">Corrigir tudo</button>
+      </div>
+    </div>
+    <ol class="lista" id="lista"></ol>
+    <div class="resultado" id="lista-res" hidden></div>
+  </section>
+
+  <section class="band baixo">
+    <article class="teoria" id="teoria"></article>
+    <aside class="progresso">
+      <h2>Seu progresso</h2>
+      <div id="prog"></div>
+      <h3>Últimas respostas</h3>
+      <ul class="hist" id="hist"></ul>
+      <button class="link" id="zerar">Zerar progresso</button>
+    </aside>
+  </section>
+</main>
+
+<footer class="band rodape">Como responder: use vírgula ou ponto para decimais (12,5 ou 12.5). Não precisa digitar % nem R$.</footer>
+
+<script src="js/util.js"></script>
+<script src="js/modulos/porcentagem.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
