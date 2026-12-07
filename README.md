@@ -1,4 +1,4 @@
-# Caderno: plataforma de estudos
+# Mundo da Nat: plataforma de estudos
 
 App instalável (PWA) com exercícios de porcentagem. Funciona no navegador, instala no celular e no computador e roda offline.
 

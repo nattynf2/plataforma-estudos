@@ -22,7 +22,7 @@
   });
   addEventListener('appinstalled', () => {
     btn.hidden = true; pedido = null;
-    mostrarToast('App instalado! Abra o Caderno pela tela inicial.');
+    mostrarToast('App instalado! Abra o Mundo da Nat pela tela inicial.');
   });
 
   // iPhone/iPad (Safari) não tem esse aviso: mostramos o passo a passo.
@@ -48,7 +48,7 @@
       try {
         const reg = await navigator.serviceWorker.register('sw.js');
         const oferecer = w => {
-          mostrarToast('Nova versão do Caderno disponível.', true);
+          mostrarToast('Nova versão do Mundo da Nat disponível.', true);
           $('toast-btn').onclick = () => w.postMessage('atualizar');
         };
         if (reg.waiting && navigator.serviceWorker.controller) oferecer(reg.waiting);
@@ -66,5 +66,5 @@
     });
   }
 
-  addEventListener('offline', () => mostrarToast('Sem internet. Pode continuar estudando: o Caderno funciona offline.'));
+  addEventListener('offline', () => mostrarToast('Sem internet. Pode continuar estudando: o Mundo da Nat funciona offline.'));
 }

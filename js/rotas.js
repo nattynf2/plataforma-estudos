@@ -5,9 +5,9 @@
 
   // endereço -> [página, item do menu, título]
   const ROTAS = {
-    inicio: ['inicio', 'inicio', 'Caderno: Estudos e Jogos'],
-    estudos: ['estudos', 'estudos', 'Caderno: Estudos'],
-    jogos: ['jogos', 'jogos', 'Caderno: Jogos'],
+    inicio: ['inicio', 'inicio', 'Mundo da Nat: Estudos e Jogos'],
+    estudos: ['estudos', 'estudos', 'Mundo da Nat: Estudos'],
+    jogos: ['jogos', 'jogos', 'Mundo da Nat: Jogos'],
     porcentagem: ['app', 'estudos', 'Estudos: Porcentagem'],
     praticar: ['app', 'estudos', 'Estudos: Porcentagem'],
     lista: ['app', 'estudos', 'Estudos: Porcentagem'],
