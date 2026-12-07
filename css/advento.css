@@ -16,7 +16,7 @@ body.sazonal .marca::before{content:"";position:absolute;left:-6px;top:-10px;wid
 /* neve */
 .neve{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .neve[hidden]{display:none}
-.neve i{position:absolute;top:-30px;font-style:normal;color:var(--pri);opacity:.32;animation:advNeve linear infinite}
+.neve i{position:absolute;top:-30px;font-style:normal;color:light-dark(#8ec5ff,#b5dcff);opacity:.75;text-shadow:0 0 6px light-dark(#cfe6ff,#5a8fd0);animation:advNeve linear infinite}
 @keyframes advNeve{to{transform:translate(var(--x),105vh) rotate(200deg)}}
 
 /* banner na página inicial */
