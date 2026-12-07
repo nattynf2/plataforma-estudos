@@ -20,7 +20,7 @@
   // ---------- categoria da página atual ----------
   function categoria() {
     const h = location.hash.slice(1);
-    if (h === 'jogos' || h === 'cobrinha') return 'jogo';
+    if (h === 'jogos' || h === 'cobrinha' || h === 'quiz') return 'jogo';
     if (h === 'estudos' || h === 'porcentagem' || h === 'praticar' || h === 'lista' || h === 'aws' || h.startsWith('aws-')) return 'estudo';
     return 'livre';
   }
@@ -116,8 +116,8 @@
   function trava() {
     const t = $('pomo-trava'), cat = categoria(), tr = travaAtual();
     const bloquear = tr && tr === cat;
-    const alvo = cat === 'jogo' ? [$('jogos'), $('jogo')] : [$('estudos'), $('app'), $('aws')];
-    ['jogos', 'jogo', 'estudos', 'app', 'aws'].forEach(id => { const el = $(id); if (el) el.inert = !!(bloquear && alvo.includes(el)); });
+    const alvo = cat === 'jogo' ? [$('jogos'), $('jogo'), $('quiz')] : [$('estudos'), $('app'), $('aws')];
+    ['jogos', 'jogo', 'quiz', 'estudos', 'app', 'aws'].forEach(id => { const el = $(id); if (el) el.inert = !!(bloquear && alvo.includes(el)); });
     document.body.dataset.pomo = E.ativo && !E.espera ? (E.fase === 'foco' ? 'foco' : 'pausa') : '';
     if (!bloquear) { t.hidden = true; return; }
     if (cat === 'jogo') P.jogoCobrinha?.sair();

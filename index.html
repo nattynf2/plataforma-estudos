@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/aws.css">
+<link rel="stylesheet" href="css/quiz.css">
 </head>
 <body>
 <header class="top">
@@ -125,7 +126,7 @@
           <g fill="#fff"><path d="M326 50 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M262 40 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
         </svg>
         <span class="porta-nome">Jogos</span>
-        <span class="porta-txt">A cobrinha clássica e a cobrinha da porcentagem, que só come a resposta certa.</span>
+        <span class="porta-txt">A cobrinha clássica, a cobrinha da porcentagem e um quiz de conhecimentos gerais.</span>
         <span class="porta-info" id="info-jogos"></span>
       </a>
     </div>
@@ -176,12 +177,27 @@
         <span>Coma as frutinhas sem bater. Tem o modo clássico e o da porcentagem.</span>
         <span class="card-prog" id="prog-jogos"></span>
       </a>
-      <div class="card breve c-lilas" aria-disabled="true">
+      <a class="card c-lilas" href="#quiz">
+        <span class="card-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14h40a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H30l-10 9v-9h-8a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" fill="#fff" stroke="#3d1f33" stroke-width="4" stroke-linejoin="round"/><path d="M27 24a5.5 5.5 0 1 1 7.5 5c-1.6.7-2.5 1.8-2.5 3.5v1" fill="none" stroke="#d1488d" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="39" r="2.6" fill="#d1488d"/></svg></span>
+        <b>Quiz</b>
+        <span>Conhecimentos gerais ou por tema, com Tecnologia, Ciências, História e mais. Fácil, médio ou difícil.</span>
+        <span class="card-prog" id="prog-quiz"></span>
+      </a>
+      <div class="card breve c-menta" aria-disabled="true">
         <span class="card-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="12" width="40" height="40" rx="10" fill="#fff" stroke="#3d1f33" stroke-width="4"/><g fill="#d1488d"><circle cx="24" cy="24" r="4"/><circle cx="40" cy="40" r="4"/><circle cx="32" cy="32" r="4"/></g></svg></span>
         <b>Mais jogos</b><span>Em breve</span>
       </div>
     </div>
   </section>
+</main>
+
+<main id="quiz" class="vista quiz" hidden>
+  <section class="band qz-cab">
+    <a class="voltar" href="#jogos">← Jogos</a>
+    <h1>Quiz</h1>
+    <p class="sub">Conhecimentos gerais ou um tema só, no nível que você quiser. 10 perguntas por partida.</p>
+  </section>
+  <section class="band qz-corpo"><div id="qz-conteudo"></div></section>
 </main>
 
 <main id="aws" class="vista aws" hidden>
@@ -306,6 +322,8 @@
 <script src="js/aws/questoes-d3.js"></script>
 <script src="js/aws/questoes-d4.js"></script>
 <script src="js/aws/app.js"></script>
+<script src="js/quiz/perguntas.js"></script>
+<script src="js/quiz/app.js"></script>
 <script src="js/rotas.js"></script>
 <script src="js/pomodoro.js"></script>
 <script src="js/pwa.js"></script>

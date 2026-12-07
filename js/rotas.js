@@ -12,9 +12,10 @@
     praticar: ['app', 'estudos', 'Estudos: Porcentagem'],
     lista: ['app', 'estudos', 'Estudos: Porcentagem'],
     cobrinha: ['jogo', 'jogos', 'Jogos: Cobrinha'],
-    aws: ['aws', 'estudos', 'Estudos: AWS Cloud Practitioner']
+    aws: ['aws', 'estudos', 'Estudos: AWS Cloud Practitioner'],
+    quiz: ['quiz', 'jogos', 'Jogos: Quiz']
   };
-  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo', 'aws'];
+  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo', 'aws', 'quiz'];
   let atual = null;
 
   function saudacao() {
@@ -35,7 +36,9 @@
     const aws = window.Plataforma.awsApp?.resumo();
     const txtAws = aws && aws.iniciado ? `Curso ${Math.round(aws.curso * 100)}%${aws.curso < 1 ? ` · ~${aws.diasFalta} dia${aws.diasFalta > 1 ? 's' : ''} para concluir` : ' · concluído'} · nível ${aws.nivel.n}` : `Comece pela trilha de ${window.Plataforma.aws.licoes.length} lições`;
     $('info-estudos').textContent = txtEst; $('prog-estudos').textContent = txtEst; $('prog-aws').textContent = txtAws;
-    $('info-jogos').textContent = txtJog; $('prog-jogos').textContent = txtJog;
+    const qz = window.Plataforma.quizApp?.resumo();
+    const txtQuiz = qz && qz.partidas ? `Melhor partida: ${qz.melhor} pontos` : 'Ainda sem partidas. Teste seus conhecimentos!';
+    $('info-jogos').textContent = txtJog; $('prog-jogos').textContent = txtJog; $('prog-quiz').textContent = txtQuiz;
     $('ola').textContent = saudacao() + ' O que vamos fazer hoje?';
   }
 
@@ -56,6 +59,7 @@
     if (vista === 'jogo') window.Plataforma.jogoCobrinha?.entrar();
     if (atual === 'aws' && vista !== 'aws') window.Plataforma.awsApp?.sair();
     if (vista === 'aws') window.Plataforma.awsApp?.mostrar(awsSub);
+    if (vista === 'quiz') window.Plataforma.quizApp?.entrar();
     if (vista === 'inicio' || vista === 'estudos' || vista === 'jogos') resumos();
     if (atual && atual !== vista) scrollTo(0, 0);
     atual = vista;
