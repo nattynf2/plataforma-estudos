@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/aws.css">
 <link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/advento.css">
 </head>
 <body>
 <header class="top">
@@ -51,6 +52,8 @@
   <button class="sec" id="aviso-ios-ok" type="button">Entendi</button>
 </div>
 <div class="pomo-trava" id="pomo-trava" hidden></div>
+<div class="neve" id="neve" hidden aria-hidden="true"></div>
+<dialog class="adv-dlg" id="advento-dlg" aria-label="Portinha do calendário do advento"><div id="advento-corpo"></div></dialog>
 <dialog class="pomo-dlg" id="pomo-dlg" aria-labelledby="pomo-titulo">
   <div class="pomo-cab"><h2 id="pomo-titulo">Pomodoro</h2><button class="pomo-x" id="pomo-fechar" type="button" aria-label="Fechar">×</button></div>
   <div id="pomo-corpo"></div>
@@ -64,6 +67,11 @@
   <section class="band ini-topo">
     <p class="ola" id="ola">Oi! Que bom te ver.</p>
     <h1>Estudos ou Jogos?</h1>
+    <a class="adv-banner" id="advento-banner" href="#advento" hidden>
+      <span class="adv-banner-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="4" fill="#ffd6e7" stroke="#3d1f33" stroke-width="4"/><rect x="6" y="18" width="52" height="12" rx="4" fill="#ff9cc6" stroke="#3d1f33" stroke-width="4"/><path d="M32 18v38" stroke="#d1488d" stroke-width="6"/><path d="M32 18c-4-8-16-10-14-2 1 3 8 3 14 2Zm0 0c4-8 16-10 14-2-1 3-8 3-14 2Z" fill="#c8b5ff" stroke="#3d1f33" stroke-width="3.5" stroke-linejoin="round"/></svg></span>
+      <span><b>Calendário do Advento</b><span id="advento-banner-t"></span></span>
+      <span class="adv-banner-seta" aria-hidden="true">→</span>
+    </a>
   </section>
   <section class="band portas-band">
     <div class="portas">
@@ -189,6 +197,16 @@
       </div>
     </div>
   </section>
+</main>
+
+<main id="advento" class="vista advento" hidden>
+  <section class="band adv-cab">
+    <a class="voltar" href="#inicio">← Início</a>
+    <h1>Calendário do Advento</h1>
+    <p class="sub">Uma portinha por dia até o Natal: curiosidades, piadas, frases e desafios. As portinhas abrem no dia certo e as dos dias anteriores continuam disponíveis.</p>
+    <div class="adv-opcoes"><span id="advento-info"></span><label class="adv-check"><input type="checkbox" id="advento-decor"> Decoração de fim de ano no app</label></div>
+  </section>
+  <section class="band"><div class="adv-grade" id="advento-grade"></div></section>
 </main>
 
 <main id="quiz" class="vista quiz" hidden>
@@ -324,6 +342,7 @@
 <script src="js/aws/app.js"></script>
 <script src="js/quiz/perguntas.js"></script>
 <script src="js/quiz/app.js"></script>
+<script src="js/advento.js"></script>
 <script src="js/rotas.js"></script>
 <script src="js/pomodoro.js"></script>
 <script src="js/pwa.js"></script>

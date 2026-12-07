@@ -13,9 +13,10 @@
     lista: ['app', 'estudos', 'Estudos: Porcentagem'],
     cobrinha: ['jogo', 'jogos', 'Jogos: Cobrinha'],
     aws: ['aws', 'estudos', 'Estudos: AWS Cloud Practitioner'],
-    quiz: ['quiz', 'jogos', 'Jogos: Quiz']
+    quiz: ['quiz', 'jogos', 'Jogos: Quiz'],
+    advento: ['advento', 'inicio', 'Calendário do Advento']
   };
-  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo', 'aws', 'quiz'];
+  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo', 'aws', 'quiz', 'advento'];
   let atual = null;
 
   function saudacao() {
@@ -60,6 +61,7 @@
     if (atual === 'aws' && vista !== 'aws') window.Plataforma.awsApp?.sair();
     if (vista === 'aws') window.Plataforma.awsApp?.mostrar(awsSub);
     if (vista === 'quiz') window.Plataforma.quizApp?.entrar();
+    if (vista === 'advento') window.Plataforma.advento?.entrar();
     if (vista === 'inicio' || vista === 'estudos' || vista === 'jogos') resumos();
     if (atual && atual !== vista) scrollTo(0, 0);
     atual = vista;

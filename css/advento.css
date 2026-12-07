@@ -1,0 +1,94 @@
+/* Tema de fim de ano e calendário do advento */
+
+/* decoração sazonal: cordão de luzes no topo e gorrinho no ícone */
+body.sazonal .top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;pointer-events:none;
+  background:
+    radial-gradient(circle at 8px 7px,#ff8cc2 4px,transparent 5px) 0 0/96px 14px repeat-x,
+    radial-gradient(circle at 32px 7px,#ffd24d 4px,transparent 5px) 0 0/96px 14px repeat-x,
+    radial-gradient(circle at 56px 7px,#7fd8b4 4px,transparent 5px) 0 0/96px 14px repeat-x,
+    radial-gradient(circle at 80px 7px,#b9a5ff 4px,transparent 5px) 0 0/96px 14px repeat-x;
+  filter:drop-shadow(0 0 3px rgb(255 200 230/.9));animation:advPisca 2.4s ease-in-out infinite alternate}
+@keyframes advPisca{from{opacity:.65}to{opacity:1}}
+body.sazonal .marca{position:relative}
+body.sazonal .marca::before{content:"";position:absolute;left:-6px;top:-10px;width:30px;height:24px;transform:rotate(-18deg);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Cpath d='M3 20C6 9 14 3 24 4c-3 3-4 8-3 14Z' fill='%23ff6fae' stroke='%233d1f33' stroke-width='1.6' stroke-linejoin='round'/%3E%3Crect x='1' y='17' width='22' height='6' rx='3' fill='%23fff' stroke='%233d1f33' stroke-width='1.6'/%3E%3Ccircle cx='25' cy='4' r='3.4' fill='%23fff' stroke='%233d1f33' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* neve */
+.neve{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.neve[hidden]{display:none}
+.neve i{position:absolute;top:-30px;font-style:normal;color:var(--pri);opacity:.32;animation:advNeve linear infinite}
+@keyframes advNeve{to{transform:translate(var(--x),105vh) rotate(200deg)}}
+
+/* banner na página inicial */
+.adv-banner{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px 18px 12px 12px;border-radius:22px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(110deg,var(--pri-f),var(--lilas) 55%,var(--menta));border:2px solid var(--borda);box-shadow:0 5px 0 rgb(61 31 51/.08);max-width:680px;transition:transform .2s ease}
+.adv-banner[hidden]{display:none}
+.adv-banner:hover{transform:translateY(-2px)}
+.adv-banner-ico{flex:none;width:58px;height:58px;border-radius:18px;background:var(--bg);display:grid;place-items:center}
+.adv-banner-ico svg{width:42px;height:42px}
+.adv-banner>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.adv-banner b{font:700 20px Fredoka,sans-serif}
+.adv-banner-seta{font:700 26px Fredoka,sans-serif;color:var(--pri)}
+
+/* página */
+.adv-cab{background:var(--papel);border-bottom:2px solid var(--linha)}
+.adv-cab .sub{color:var(--suave);max-width:70ch;margin:0}
+.adv-opcoes{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:14px;font-weight:700}
+.adv-check{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--suave)}
+.adv-check input{width:22px;height:22px;accent-color:var(--pri)}
+.adv-fora{font-size:18px;color:var(--suave)}
+.adv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,130px),1fr));gap:14px}
+
+/* portinha: a frente gira como uma porta */
+.adv-porta{position:relative;aspect-ratio:1;border:2px solid var(--borda);border-radius:20px;padding:0;color:var(--ink);perspective:700px;background:var(--bg);box-shadow:0 5px 0 rgb(61 31 51/.08)}
+.adv-porta.grande{grid-column:span 2;aspect-ratio:2/1}
+.adv-frente,.adv-dentro{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.adv-dentro{background:var(--bg)}
+.adv-simb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--pri-tx);font:700 22px Fredoka,sans-serif}
+.adv-dentro small{font-weight:800;font-size:12px;color:var(--suave)}
+.adv-frente{background:inherit;transform-origin:left center;transition:transform .55s cubic-bezier(.3,.7,.3,1.2);backface-visibility:hidden;
+  background-image:radial-gradient(circle at 85% 18%,rgb(255 255 255/.7) 0 3px,transparent 4px),radial-gradient(circle at 15% 80%,rgb(255 255 255/.6) 0 2px,transparent 3px)}
+.c-rosa .adv-frente{background-color:var(--pri-f)}.c-lilas .adv-frente{background-color:var(--lilas)}.c-menta .adv-frente{background-color:var(--menta)}.c-manteiga .adv-frente{background-color:var(--manteiga)}.c-pessego .adv-frente{background-color:var(--pessego)}
+.adv-frente b{font:700 clamp(30px,5vw,44px) Fredoka,sans-serif;line-height:1}
+.adv-frente svg{width:20px;height:20px;fill:none;stroke:var(--suave);stroke-width:2;stroke-linecap:round}
+.adv-porta.aberta .adv-frente{transform:rotateY(-105deg)}
+.adv-porta.aberta{background:var(--bg)}
+.adv-porta.fechada{cursor:not-allowed}
+.adv-porta.fechada .adv-frente{filter:saturate(.5)}
+.adv-porta.hoje:not(.aberta){border-color:var(--pri);animation:advHoje 1.6s ease-in-out infinite}
+@keyframes advHoje{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--pri) 30%,transparent),0 5px 0 rgb(61 31 51/.08)}}
+.adv-porta:not(.fechada):not(.aberta):hover .adv-frente{transform:rotateY(-18deg)}
+.adv-porta.grande .adv-simb{background:#f0a020}
+.adv-porta.treme{animation:advTreme .4s ease}
+@keyframes advTreme{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+/* janela do dia */
+.adv-dlg{border:0;border-radius:30px;padding:0;width:min(520px,94vw);background:var(--papel);color:var(--ink);box-shadow:0 24px 60px rgb(61 31 51/.25)}
+.adv-dlg::backdrop{background:rgb(61 31 51/.4)}
+#advento-corpo{padding:30px 28px 22px;text-align:center;
+  background:radial-gradient(circle at 10% 10%,var(--pri-f) 0 60px,transparent 61px),radial-gradient(circle at 92% 20%,var(--lilas) 0 40px,transparent 41px)}
+.adv-dia{margin:0;font-weight:800;color:var(--suave)}
+.adv-tipo{display:inline-block;margin:8px 0 4px;padding:5px 14px;border-radius:999px;font-weight:800;font-size:14px;background:var(--pri);color:var(--pri-tx)}
+.t-piada .adv-tipo{background:#f0a020;color:#3d1f33}
+.t-frase .adv-tipo{background:var(--extra);color:#fff}
+.t-desafio .adv-tipo{background:var(--ok);color:#fff}
+.t-natal .adv-tipo{background:linear-gradient(90deg,#ff6fae,#f0a020)}
+.adv-texto{font:600 clamp(19px,3.4vw,23px)/1.45 Fredoka,sans-serif;margin:14px 0}
+.adv-resp{font:700 22px Fredoka,sans-serif;color:var(--pri);margin:6px 0 0;animation:advSobe .35s ease}
+@keyframes advSobe{from{opacity:0;transform:translateY(8px)}}
+.adv-acoes{display:flex;justify-content:center;gap:12px;margin-top:18px;align-items:center}
+
+.adv-confete{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+.adv-confete i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:advCai 2s ease-in forwards}
+@keyframes advCai{to{transform:translateY(105vh) rotate(var(--r))}}
+
+@media(max-width:600px){
+  .adv-grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .adv-porta{border-radius:14px}.adv-frente,.adv-dentro{border-radius:12px}
+  .adv-simb{width:32px;height:32px;font-size:16px}.adv-dentro small{display:none}
+  .adv-banner b{font-size:18px}.adv-banner{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.sazonal .top::after,.adv-porta.hoje:not(.aberta),.adv-porta.treme{animation:none}
+  .adv-frente,.adv-banner{transition:none}
+}
