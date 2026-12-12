@@ -14,9 +14,10 @@
     cobrinha: ['jogo', 'jogos', 'Jogos: Cobrinha'],
     aws: ['aws', 'estudos', 'Estudos: AWS Cloud Practitioner'],
     quiz: ['quiz', 'jogos', 'Jogos: Quiz'],
-    advento: ['advento', 'inicio', 'Calendário do Advento']
+    advento: ['advento', 'inicio', 'Calendário do Advento'],
+    digitar: ['digitar', 'jogos', 'Jogos: Datilografia']
   };
-  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo', 'aws', 'quiz', 'advento'];
+  const VISTAS = ['inicio', 'estudos', 'jogos', 'app', 'jogo', 'aws', 'quiz', 'advento', 'digitar'];
   let atual = null;
 
   function saudacao() {
@@ -40,6 +41,8 @@
     const qz = window.Plataforma.quizApp?.resumo();
     const txtQuiz = qz && qz.partidas ? `Melhor partida: ${qz.melhor} pontos` : 'Ainda sem partidas. Teste seus conhecimentos!';
     $('info-jogos').textContent = txtJog; $('prog-jogos').textContent = txtJog; $('prog-quiz').textContent = txtQuiz;
+    const dg = window.Plataforma.digitar?.resumo();
+    $('prog-digitar').textContent = dg && dg.partidas ? `Recorde: ${dg.melhor} PPM` : 'Quantas palavras por minuto você digita?';
     $('ola').textContent = saudacao() + ' O que vamos fazer hoje?';
   }
 
@@ -62,6 +65,8 @@
     if (vista === 'aws') window.Plataforma.awsApp?.mostrar(awsSub);
     if (vista === 'quiz') window.Plataforma.quizApp?.entrar();
     if (vista === 'advento') window.Plataforma.advento?.entrar();
+    if (atual === 'digitar' && vista !== 'digitar') window.Plataforma.digitar?.sair();
+    if (vista === 'digitar') window.Plataforma.digitar?.entrar();
     if (vista === 'inicio' || vista === 'estudos' || vista === 'jogos') resumos();
     if (atual && atual !== vista) scrollTo(0, 0);
     atual = vista;

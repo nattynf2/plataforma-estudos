@@ -1,0 +1,65 @@
+/* Datilografia */
+.dg-cab{background:var(--papel);border-bottom:2px solid var(--linha)}
+.dg-cab .sub{color:var(--suave);margin:0}
+.dg-opcoes{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.dg-grupo{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dg-grupo>span:first-child{font-weight:800;font-size:14px;color:var(--suave);margin-right:2px}
+.dg-grupo .dg-dica{font-weight:600;color:var(--suave);font-size:14px}
+.dg-chip{border:2px solid var(--borda);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700}
+.dg-chip:hover{border-color:var(--pri)}
+.dg-chip.on{background:var(--pri);border-color:var(--pri);color:var(--pri-tx)}
+.dg-recorde{margin:12px 0 0;font-size:14px;color:var(--suave)}
+
+
+.dg-stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dg-stats>div{display:flex;flex-direction:column;min-width:92px;background:var(--papel);border:2px solid var(--borda);border-radius:16px;padding:8px 14px}
+.dg-stats b{font:700 28px Fredoka,sans-serif;font-variant-numeric:tabular-nums;line-height:1.1}
+.dg-stats span{font-size:12px;font-weight:700;color:var(--suave)}
+.dg-stats .sec{margin-left:auto;min-height:44px}
+.dg-prog{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:14px 0}
+.dg-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:inherit;transition:width .2s linear}
+
+.dg-area{position:relative;background:var(--papel);border:2px solid var(--borda);border-radius:24px;padding:22px 24px;cursor:text}
+.dg-area.foco{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-f)}
+.dg-texto{font:500 clamp(20px,2.6vw,27px)/1.75 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word;height:calc(1.75em * 3);overflow:hidden;color:var(--suave);user-select:none}
+.dg-texto span{border-radius:4px;transition:color .05s}
+.dg-texto .ok{color:var(--ink)}
+.dg-texto .erro{color:var(--erro);background:var(--erro-f);text-decoration:underline wavy;text-underline-offset:5px}
+.dg-texto .erro.espaco{text-decoration:none;background:color-mix(in srgb,var(--erro) 30%,transparent)}
+.dg-texto .atual{box-shadow:inset 2px 0 0 var(--pri);background:var(--pri-f);color:var(--ink)}
+.dg-area.foco .dg-texto .atual{animation:dgCursor 1s steps(1) infinite}
+@keyframes dgCursor{50%{box-shadow:none}}
+/* a caixa de digitação fica invisível por cima do texto: funciona com teclado físico e do celular */
+.dg-entrada{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0;font-size:16px;color:transparent;background:transparent;caret-color:transparent;cursor:text}
+.dg-clique{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);margin:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;border-radius:999px;padding:5px 14px;white-space:nowrap;pointer-events:none}
+.dg-area.foco .dg-clique{display:none}
+
+.dg-resultado{display:flex;flex-direction:column;gap:16px}
+.dg-res-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--papel);border:2px solid var(--borda);border-radius:26px;padding:22px}
+.dg-res-big{width:128px;height:128px;border-radius:50%;background:var(--pri);color:var(--pri-tx);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.dg-res-big.prec{background:var(--menta);color:var(--ink);border:3px solid var(--ok)}
+.dg-res-big b{font:700 40px Fredoka,sans-serif;line-height:1}
+.dg-res-big span{font-weight:800;font-size:14px}
+.dg-res-txt{flex:1 1 260px}
+.dg-res-txt h2{margin-bottom:4px}
+.dg-res-txt p{margin:0 0 4px;color:var(--suave)}
+.dg-recorde-novo{color:var(--pri)!important;font-weight:800}
+.dg-piores{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dg-tecla{display:inline-flex;align-items:baseline;gap:4px;font:700 20px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:2px solid var(--borda);border-bottom-width:5px;border-radius:10px;padding:4px 12px}
+.dg-tecla small{font:700 12px "Nunito Sans",sans-serif;color:var(--erro)}
+.dg-perfeito{margin:0;font-weight:800;color:var(--ok)}
+.dg-explica{margin:0;font-size:13px;color:var(--suave)}
+.dg-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.dg-hist h3{font-size:18px;margin:6px 0 8px}
+.dg-hist table{border-collapse:collapse;width:100%;max-width:560px;font-size:15px}
+.dg-hist th,.dg-hist td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linha)}
+.dg-hist th{font-size:13px;color:var(--suave)}
+
+@media(max-width:640px){
+  .dg-stats>div{min-width:0;flex:1;padding:6px 10px}
+  .dg-stats b{font-size:22px}
+  .dg-stats .sec{flex:1 1 100%;margin-left:0}
+  .dg-area{padding:16px}
+  .dg-res-big{width:104px;height:104px}.dg-res-big b{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){.dg-area.foco .dg-texto .atual{animation:none}}
