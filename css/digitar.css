@@ -1,65 +1,123 @@
-/* Datilografia */
+/* Datilografia: curso no estilo dos tutores de digitação (teclado na tela, cores por dedo, linha corrida) */
+.digitar{
+  --z-mind:light-dark(#ffd6e7,#6b3352);--z-anel:light-dark(#e6dcff,#4d4072);--z-medio:light-dark(#d4f3e6,#2f5a4a);
+  --z-indE:light-dark(#fff0c2,#6a5a2a);--z-indD:light-dark(#ffe0cc,#6e4630);--z-pol:light-dark(#e3edf7,#3c4c5e);
+}
 .dg-cab{background:var(--papel);border-bottom:2px solid var(--linha)}
 .dg-cab .sub{color:var(--suave);margin:0}
-.dg-opcoes{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
-.dg-grupo{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.dg-grupo>span:first-child{font-weight:800;font-size:14px;color:var(--suave);margin-right:2px}
-.dg-grupo .dg-dica{font-weight:600;color:var(--suave);font-size:14px}
-.dg-chip{border:2px solid var(--borda);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700}
-.dg-chip:hover{border-color:var(--pri)}
-.dg-chip.on{background:var(--pri);border-color:var(--pri);color:var(--pri-tx)}
-.dg-recorde{margin:12px 0 0;font-size:14px;color:var(--suave)}
+.digitar.jogando .dg-cab{display:none}
+.dg-corpo{position:relative}
+#dg-tela{max-width:1000px;margin:0 auto}
+/* caixa de digitação invisível (recebe teclado físico e do celular) */
+.dg-entrada{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;font-size:16px;pointer-events:none}
 
-
-.dg-stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.dg-stats>div{display:flex;flex-direction:column;min-width:92px;background:var(--papel);border:2px solid var(--borda);border-radius:16px;padding:8px 14px}
-.dg-stats b{font:700 28px Fredoka,sans-serif;font-variant-numeric:tabular-nums;line-height:1.1}
-.dg-stats span{font-size:12px;font-weight:700;color:var(--suave)}
-.dg-stats .sec{margin-left:auto;min-height:44px}
-.dg-prog{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:14px 0}
-.dg-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:inherit;transition:width .2s linear}
-
-.dg-area{position:relative;background:var(--papel);border:2px solid var(--borda);border-radius:24px;padding:22px 24px;cursor:text}
-.dg-area.foco{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-f)}
-.dg-texto{font:500 clamp(20px,2.6vw,27px)/1.75 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word;height:calc(1.75em * 3);overflow:hidden;color:var(--suave);user-select:none}
-.dg-texto span{border-radius:4px;transition:color .05s}
-.dg-texto .ok{color:var(--ink)}
-.dg-texto .erro{color:var(--erro);background:var(--erro-f);text-decoration:underline wavy;text-underline-offset:5px}
-.dg-texto .erro.espaco{text-decoration:none;background:color-mix(in srgb,var(--erro) 30%,transparent)}
-.dg-texto .atual{box-shadow:inset 2px 0 0 var(--pri);background:var(--pri-f);color:var(--ink)}
-.dg-area.foco .dg-texto .atual{animation:dgCursor 1s steps(1) infinite}
-@keyframes dgCursor{50%{box-shadow:none}}
-/* a caixa de digitação fica invisível por cima do texto: funciona com teclado físico e do celular */
-.dg-entrada{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0;font-size:16px;color:transparent;background:transparent;caret-color:transparent;cursor:text}
-.dg-clique{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);margin:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;border-radius:999px;padding:5px 14px;white-space:nowrap;pointer-events:none}
-.dg-area.foco .dg-clique{display:none}
-
-.dg-resultado{display:flex;flex-direction:column;gap:16px}
-.dg-res-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--papel);border:2px solid var(--borda);border-radius:26px;padding:22px}
-.dg-res-big{width:128px;height:128px;border-radius:50%;background:var(--pri);color:var(--pri-tx);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
-.dg-res-big.prec{background:var(--menta);color:var(--ink);border:3px solid var(--ok)}
-.dg-res-big b{font:700 40px Fredoka,sans-serif;line-height:1}
-.dg-res-big span{font-weight:800;font-size:14px}
-.dg-res-txt{flex:1 1 260px}
-.dg-res-txt h2{margin-bottom:4px}
-.dg-res-txt p{margin:0 0 4px;color:var(--suave)}
-.dg-recorde-novo{color:var(--pri)!important;font-weight:800}
-.dg-piores{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.dg-tecla{display:inline-flex;align-items:baseline;gap:4px;font:700 20px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:2px solid var(--borda);border-bottom-width:5px;border-radius:10px;padding:4px 12px}
-.dg-tecla small{font:700 12px "Nunito Sans",sans-serif;color:var(--erro)}
-.dg-perfeito{margin:0;font-weight:800;color:var(--ok)}
-.dg-explica{margin:0;font-size:13px;color:var(--suave)}
-.dg-acoes{display:flex;flex-wrap:wrap;gap:10px}
-.dg-hist h3{font-size:18px;margin:6px 0 8px}
-.dg-hist table{border-collapse:collapse;width:100%;max-width:560px;font-size:15px}
+/* ---------- menu ---------- */
+.dg-modos{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
+.dg-modo{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--borda);border-radius:22px;padding:18px 20px;background:var(--papel);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.dg-modo:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--pri) 18%,transparent)}
+.dg-modo.m-curso{background:var(--pri);border-color:var(--pri);color:var(--pri-tx)}
+.dg-modo-t{font:700 21px Fredoka,sans-serif}
+.dg-modo-d{font-weight:600;font-size:14px;opacity:.9}
+.dg-modo-s{font-size:13px;font-weight:700;opacity:.85;margin-top:auto}
+.dg-modo-p{height:8px;border-radius:9px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden;margin-top:6px}
+.dg-modo-p i{display:block;height:100%;background:currentColor;border-radius:inherit}
+.dg-h2{font-size:20px;margin:26px 0 10px}
+.dg-licoes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.dg-licao{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--borda);background:var(--papel);color:var(--ink);border-radius:16px;padding:10px 14px;cursor:pointer}
+.dg-licao:hover{border-color:var(--pri)}
+.dg-licao.prox{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-f)}
+.dg-licao-n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka,sans-serif;background:var(--bg);border:2px solid var(--borda)}
+.dg-licao.feita .dg-licao-n{background:var(--ok);border-color:var(--ok);color:#fff}
+.dg-licao-t{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dg-teclinhas{display:flex;gap:4px;flex-wrap:wrap}
+.dg-teclinhas kbd,.dg-piores kbd{font:700 12px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1.5px solid var(--borda);border-bottom-width:3px;border-radius:6px;padding:1px 6px}
+.dg-licao-e{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:17px;line-height:1}
+.dg-licao-e i,.dg-res-estrelas i{font-style:normal;color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.dg-licao-e i.on,.dg-res-estrelas i.on{color:#f5b301}
+.dg-licao-e small{font-size:11px;color:var(--suave);font-weight:700;margin-top:3px}
+.dg-hist table{border-collapse:collapse;width:100%;max-width:620px;font-size:15px}
 .dg-hist th,.dg-hist td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linha)}
 .dg-hist th{font-size:13px;color:var(--suave)}
 
-@media(max-width:640px){
-  .dg-stats>div{min-width:0;flex:1;padding:6px 10px}
-  .dg-stats b{font-size:22px}
-  .dg-stats .sec{flex:1 1 100%;margin-left:0}
-  .dg-area{padding:16px}
-  .dg-res-big{width:104px;height:104px}.dg-res-big b{font-size:32px}
+/* ---------- jogo ---------- */
+.dg-jogo{display:flex;flex-direction:column;gap:12px}
+.dg-barra{display:flex;align-items:center;gap:12px}
+.dg-titulo{flex:1;text-align:center;font:700 20px Fredoka,sans-serif}
+.dg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dg-stats>div{display:flex;flex-direction:column;align-items:center;background:var(--papel);border:2px solid var(--borda);border-radius:14px;padding:6px}
+.dg-stats b{font:700 24px Fredoka,sans-serif;font-variant-numeric:tabular-nums;line-height:1.15}
+.dg-stats span{font-size:12px;font-weight:700;color:var(--suave)}
+.dg-prog{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.dg-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:inherit;transition:width .2s linear}
+
+/* linha corrida: o texto anda e o cursor fica parado */
+.dg-linha{position:relative;overflow:hidden;background:var(--papel);border:2px solid var(--borda);border-radius:18px;height:96px;cursor:text;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.digitar.foco .dg-linha{border-color:var(--pri)}
+.dg-trilho{position:absolute;left:0;top:50%;margin-top:-.75em;white-space:pre;font:500 38px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;transition:transform .12s ease-out;will-change:transform}
+.dg-trilho span{color:color-mix(in srgb,var(--ink) 75%,transparent);border-radius:5px}
+.dg-trilho .ok{color:var(--ok)}
+.dg-trilho .corrigida{color:#d08a00}
+.dg-trilho .atual{background:var(--pri);color:var(--pri-tx)}
+.dg-trilho .atual.erro{background:var(--erro);color:#fff;animation:dgTreme .25s}
+@keyframes dgTreme{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.dg-clique{position:absolute;inset:auto 0 6px;text-align:center;margin:0;font-size:12px;font-weight:800;color:var(--suave);pointer-events:none}
+.digitar.foco .dg-clique,.dg-linha.iniciado .dg-clique{display:none}
+.dg-dica{text-align:center;margin:0;min-height:1.4em;font-weight:700;color:var(--suave)}
+
+/* teclado na tela com cores por dedo */
+.dg-teclado{display:flex;flex-direction:column;gap:5px;background:var(--papel);border:2px solid var(--borda);border-radius:18px;padding:12px;user-select:none}
+.dg-fila{display:flex;gap:5px}
+.dg-fila:last-child{justify-content:center}
+.dg-fila:last-child .dg-k{flex:0 0 46%}
+.dg-k{flex:1 1 0;min-width:0;height:44px;display:grid;place-items:center;border-radius:9px;font:700 16px "Nunito Sans",sans-serif;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 12%,transparent);border-bottom-width:4px;transition:transform .08s}
+.dg-k.esp{font-size:12px;color:var(--suave)}
+.dg-k[data-k=f],.dg-k[data-k=j]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.z-mind{background:var(--z-mind)}.z-anel{background:var(--z-anel)}.z-medio{background:var(--z-medio)}
+.z-indE{background:var(--z-indE)}.z-indD{background:var(--z-indD)}.z-pol{background:var(--z-pol)}
+.dg-k.alvo{background:var(--pri);color:var(--pri-tx);border-color:color-mix(in srgb,var(--pri) 60%,#000);transform:translateY(2px)}
+.dg-k.alvo2{outline:3px dashed var(--pri);outline-offset:-3px}
+.dg-k.errou{animation:dgErrou .4s}
+@keyframes dgErrou{0%{background:var(--erro);color:#fff}}
+
+/* mãos */
+.dg-maos{display:block;width:min(420px,90%);margin:0 auto}
+.dg-palma{fill:color-mix(in srgb,var(--ink) 8%,var(--papel));stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:2}
+.dg-dedo{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:2;transition:fill .1s}
+.dg-dedo.z-mind{fill:var(--z-mind)}.dg-dedo.z-anel{fill:var(--z-anel)}.dg-dedo.z-medio{fill:var(--z-medio)}
+.dg-dedo.z-indE{fill:var(--z-indE)}.dg-dedo.z-indD{fill:var(--z-indD)}.dg-dedo.z-pol{fill:var(--z-pol)}
+.dg-dedo.on{fill:var(--pri);stroke:var(--pri)}
+
+/* ---------- resultado ---------- */
+.dg-res-card{max-width:680px;margin:0 auto;text-align:center;background:var(--papel);border:2px solid var(--borda);border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dg-res-card h2{margin:0}
+.dg-res-estrelas{font-size:52px;line-height:1;display:flex;gap:6px}
+.dg-res-estrelas i.on{animation:dgEstrela .5s both}
+@keyframes dgEstrela{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25)}}
+.dg-res-nivel{margin:0;color:var(--suave);font-weight:700}
+.dg-res-nivel b{color:var(--pri)}
+.dg-res-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.dg-res-nums div{display:flex;flex-direction:column;background:var(--bg);border-radius:16px;padding:12px 6px}
+.dg-res-nums b{font:700 32px Fredoka,sans-serif;line-height:1.1}
+.dg-res-nums div:first-child b{color:var(--pri)}
+.dg-res-nums span{font-size:12px;font-weight:700;color:var(--suave)}
+.dg-res-meta{margin:0;font-weight:700}
+.dg-piores{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:700}
+.dg-piores kbd{font-size:16px;padding:3px 10px}
+.dg-piores small{font:700 11px "Nunito Sans",sans-serif;color:var(--erro);margin-left:3px}
+.dg-perfeito{margin:0;font-weight:800;color:var(--ok)}
+.dg-acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.dg-explica{margin:0;font-size:12px;color:var(--suave)}
+
+@media(max-width:760px){
+  .dg-modos{grid-template-columns:1fr}
+  .dg-k{height:34px;font-size:13px;border-radius:7px}
+  .dg-fila,.dg-teclado{gap:3px}.dg-teclado{padding:7px}
+  .dg-k.esp{font-size:0}
+  .dg-trilho{font-size:30px}.dg-linha{height:80px}
+  .dg-stats b{font-size:20px}
+  .dg-res-nums{grid-template-columns:repeat(2,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.dg-area.foco .dg-texto .atual{animation:none}}
+@media(prefers-reduced-motion:reduce){.dg-trilho{transition:none}.dg-res-estrelas i.on,.dg-trilho .atual.erro{animation:none}}
+/* no celular o teclado do sistema ocupa a parte de baixo: mostra só a linha e a dica */
+@media(pointer:coarse) and (max-width:760px){.dg-teclado,.dg-maos{display:none}}

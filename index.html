@@ -195,7 +195,7 @@
       <a class="card c-manteiga" href="#digitar">
         <span class="card-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="32" rx="6" fill="#fff" stroke="#3d1f33" stroke-width="4"/><g fill="#d1488d"><rect x="13" y="25" width="6" height="6" rx="1.5"/><rect x="23" y="25" width="6" height="6" rx="1.5"/><rect x="33" y="25" width="6" height="6" rx="1.5"/><rect x="43" y="25" width="8" height="6" rx="1.5"/><rect x="13" y="34" width="8" height="6" rx="1.5"/><rect x="25" y="34" width="6" height="6" rx="1.5"/><rect x="35" y="34" width="6" height="6" rx="1.5"/><rect x="45" y="34" width="6" height="6" rx="1.5"/></g><rect x="20" y="42" width="24" height="4" rx="2" fill="#3d1f33"/></svg></span>
         <b>Datilografia</b>
-        <span>Digite palavras e textos e veja sua velocidade (PPM) e precisão.</span>
+        <span>Curso de digitação com lições, teclado na tela e teste de velocidade.</span>
         <span class="card-prog" id="prog-digitar"></span>
       </a>
       <div class="card breve c-menta" aria-disabled="true">
@@ -220,26 +220,11 @@
   <section class="band dg-cab">
     <a class="voltar" href="#jogos">← Jogos</a>
     <h1>Datilografia</h1>
-    <p class="sub">Digite o texto que aparece. O tempo começa na primeira tecla. Esc recomeça.</p>
-    <div class="dg-opcoes" id="dg-opcoes"></div>
-    <p class="dg-recorde" id="dg-recorde"></p>
+    <p class="sub">Aprenda a digitar com os dez dedos, sem olhar para o teclado.</p>
   </section>
   <section class="band dg-corpo">
-    <div id="dg-jogo">
-      <div class="dg-stats" aria-live="off">
-        <div><b id="dg-tempo">30 s</b><span id="dg-tempo-l">restam</span></div>
-        <div><b id="dg-ppm">0</b><span>PPM</span></div>
-        <div><b id="dg-prec">100%</b><span>precisão</span></div>
-        <button class="sec" data-dg="recomecar" type="button">Recomeçar</button>
-      </div>
-      <div class="dg-prog"><i id="dg-prog"></i></div>
-      <div class="dg-area" id="dg-area">
-        <div class="dg-texto" id="dg-texto" aria-hidden="true"></div>
-        <textarea class="dg-entrada" id="dg-entrada" aria-label="Digite o texto aqui" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="1"></textarea>
-        <p class="dg-clique">Toque ou clique aqui para começar a digitar</p>
-      </div>
-    </div>
-    <div class="dg-resultado" id="dg-resultado" hidden></div>
+    <div id="dg-tela"></div>
+    <textarea class="dg-entrada" id="dg-entrada" aria-label="Digite aqui" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="1"></textarea>
   </section>
 </main>
 

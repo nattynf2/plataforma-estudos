@@ -42,7 +42,7 @@
     const txtQuiz = qz && qz.partidas ? `Melhor partida: ${qz.melhor} pontos` : 'Ainda sem partidas. Teste seus conhecimentos!';
     $('info-jogos').textContent = txtJog; $('prog-jogos').textContent = txtJog; $('prog-quiz').textContent = txtQuiz;
     const dg = window.Plataforma.digitar?.resumo();
-    $('prog-digitar').textContent = dg && dg.partidas ? `Recorde: ${dg.melhor} PPM` : 'Quantas palavras por minuto você digita?';
+    $('prog-digitar').textContent = dg && dg.partidas ? `${dg.licoes} de ${dg.total} lições${dg.melhor ? ` · recorde ${dg.melhor} PPM` : ''}` : 'Quantas palavras por minuto você digita?';
     $('ola').textContent = saudacao() + ' O que vamos fazer hoje?';
   }
 
